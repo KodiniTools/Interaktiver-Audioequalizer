@@ -20,15 +20,19 @@
         aria-labelledby="equalizer-title"
       >
         <AppHeader />
-        <section class="eq-spectrum" aria-labelledby="eq-spectrum-title">
-          <h2 id="eq-spectrum-title">{{ i18n.t('visualizer.title') }}</h2>
-          <AudioVisualizer class="visualizer-hero" />
-        </section>
-
-        <div class="bento-grid">
-          <AudioEqualizer class="bento-main" />
-          <AudioPlaylist class="bento-side" />
+        <div class="eq-console">
+          <section class="eq-spectrum" aria-labelledby="eq-spectrum-title">
+            <div class="eq-screen-head">
+              <span aria-hidden="true">32 Hz</span>
+              <h2 id="eq-spectrum-title">{{ i18n.t('visualizer.title') }}</h2>
+              <span class="eq-screen-head-max" aria-hidden="true">16 kHz</span>
+            </div>
+            <AudioVisualizer class="visualizer-hero" />
+          </section>
+          <AudioEqualizer class="eq-console-panel" />
         </div>
+
+        <AudioPlaylist class="eq-playlist-panel" />
       </section>
     </main>
 

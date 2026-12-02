@@ -1,0 +1,565 @@
+/*
+ * Werkzeugseite im Konsolen-Look der Landingpage (Etappe 5):
+ * dunkle Konsole mit Spektrum-Display und gebürsteter Metallplatte,
+ * goldene Reglerköpfe, blau gefüllte Schienen. Konsole und Player-Leiste
+ * bleiben in beiden Themes dunkel, wie auf dem Landingpage-Bild.
+ * Alle Selektoren sind auf .eq-workspace begrenzt.
+ */
+.eq-workspace {
+  --console-bg: linear-gradient(180deg, #23262d, #16181d);
+  --console-border: #3b4658;
+  --console-text: #eef1f5;
+  --console-muted: #9aa3b0;
+  --console-gold: #e9c27c;
+  --console-btn: linear-gradient(180deg, #3c3f46, #2a2c31);
+  --console-btn-hover: linear-gradient(180deg, #474b53, #33363c);
+  --console-btn-border: #5a5f69;
+  --console-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  --knob-gold: linear-gradient(180deg, #f7dca0 0%, #d9a856 38%, #b07a2c 62%, #e2b56a 100%);
+  --knob-border: #7a5218;
+  --rail-dark: #101318;
+  --rail-blue: linear-gradient(180deg, #4fb6ff, #1f6fd1);
+  --rail-blue-solid: #2f8ae8;
+  --metal-plate:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      rgba(0, 0, 0, 0.035) 1px 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(
+      90deg,
+      #8a8f97 0%,
+      #c9ccd1 18%,
+      #e9eaec 32%,
+      #b9bcc2 50%,
+      #dcdde0 66%,
+      #a6aab1 84%,
+      #8d9198 100%
+    );
+}
+
+.eq-workspace[data-theme='light'] {
+  --console-shadow: 0 30px 60px -24px rgba(40, 30, 10, 0.35);
+}
+
+/* ---------- Titel wie auf der Landingpage ---------- */
+.eq-workspace .eq-workspace-header {
+  padding: 4px 4px 0;
+  border: 0;
+  background: none;
+}
+
+.eq-workspace .eq-workspace-header h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.eq-workspace .eq-workspace-header h1 .eq-title-lead {
+  color: var(--landing-title-gold);
+  -webkit-text-fill-color: currentColor;
+}
+
+.eq-workspace .eq-workspace-header h1 .eq-title-accent {
+  color: var(--landing-title-blue);
+  -webkit-text-fill-color: currentColor;
+  white-space: nowrap;
+}
+
+.eq-workspace .eq-workspace-header .subtitle {
+  margin-top: 8px;
+  color: var(--landing-kicker);
+  font-size: 1.0625rem;
+}
+
+/* ---------- Konsole ---------- */
+.eq-workspace .eq-console {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--console-border);
+  border-radius: 26px;
+  background: var(--console-bg);
+  box-shadow:
+    var(--console-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--console-text);
+}
+
+.eq-workspace .eq-console .eq-spectrum,
+.eq-workspace .eq-console .equalizer-section {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+/* Spektrum-Display */
+.eq-workspace .eq-console .eq-spectrum {
+  padding: 12px 14px 10px;
+  border: 1px solid #4a4d55;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #3a3c42, #26282d);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.eq-workspace .eq-screen-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 10px;
+  color: var(--console-text);
+  font-size: 1.0625rem;
+}
+
+.eq-workspace .eq-console .eq-screen-head h2 {
+  margin: 0;
+  color: var(--console-muted);
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
+}
+
+.eq-workspace .eq-screen-head-max {
+  color: var(--console-gold);
+}
+
+.eq-workspace .eq-console .visualization {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+
+.eq-workspace .eq-console .visualizer-canvas {
+  height: clamp(150px, 18vw, 230px);
+  border: 1px solid #0c0f14;
+  border-radius: 6px;
+  background: #151a22;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.eq-workspace .spectrum-axis {
+  position: relative;
+  height: 18px;
+  margin: 6px 8px 0;
+  color: var(--console-muted);
+  font-size: 0.8125rem;
+}
+
+.eq-workspace .spectrum-axis span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* Kopfzeile des Equalizers */
+.eq-workspace .eq-console .equalizer-header {
+  margin: 0 2px 14px;
+}
+
+.eq-workspace .eq-console .equalizer-title {
+  color: var(--console-text);
+  font-size: clamp(1.15rem, 1.6vw, 1.375rem);
+}
+
+.eq-workspace .eq-console :is(.preset-select, .reset-btn) {
+  min-height: 44px;
+  border: 1px solid var(--console-btn-border);
+  border-radius: 10px;
+  background: var(--console-btn);
+  color: var(--console-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.eq-workspace .eq-console .preset-select {
+  min-width: 13rem;
+  padding-inline: 14px;
+  font-size: 1rem;
+}
+
+.eq-workspace .eq-console .preset-select option,
+.eq-workspace .eq-console .preset-select optgroup {
+  background: #2a2c31;
+  color: var(--console-text);
+}
+
+.eq-workspace .eq-console .reset-btn {
+  padding-inline: 16px;
+  font-size: 1rem;
+}
+
+.eq-workspace .eq-console :is(.preset-select, .reset-btn):hover:not(:disabled) {
+  border-color: #8c6a33;
+  background: var(--console-btn-hover);
+  color: var(--console-text);
+}
+
+.eq-workspace .eq-console .reset-btn.danger-btn {
+  color: #fca5a5;
+}
+
+/* Gebürstete Metallplatte mit dunkler Frequenzleiste */
+.eq-workspace .eq-console .eq-sliders {
+  gap: 0;
+  padding: 14px 10px 0;
+  border: 1px solid #5d6168;
+  border-radius: 12px;
+  background:
+    linear-gradient(to top, #1b1d22 0 40px, #000 40px 41px, transparent 41px),
+    var(--metal-plate);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 4px 14px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.eq-workspace .eq-console .eq-slider {
+  min-width: 0;
+  padding-top: 34px;
+  gap: 0;
+}
+
+.eq-workspace .eq-console .gain-indicator {
+  min-width: 52px;
+  padding: 2px 6px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #1b2230;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.eq-workspace .eq-console .eq-slider.is-positive .gain-indicator {
+  color: #6b4a12;
+}
+
+.eq-workspace .eq-console .eq-slider.is-negative .gain-indicator {
+  color: #0d4f8a;
+}
+
+.eq-workspace .eq-console .eq-slider-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  margin-top: 14px;
+  color: #d8dde5;
+  font-size: 0.875rem;
+}
+
+.eq-workspace .eq-console .eq-slider-label .freq-short {
+  display: none;
+}
+
+/* Schiene: dunkel, von unten bis zum Regler blau gefüllt (--fill kommt aus der Komponente) */
+.eq-workspace .eq-console .eq-slider input[type='range'] {
+  width: 8px;
+  height: 200px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to top,
+    var(--rail-blue-solid) 0 var(--fill, 50%),
+    var(--rail-dark) var(--fill, 50%)
+  );
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.eq-workspace .eq-console .eq-slider input[type='range']::-moz-range-track {
+  width: 8px;
+  border-radius: 4px;
+  background: var(--rail-dark);
+}
+
+.eq-workspace .eq-console .eq-slider input[type='range']::-moz-range-progress {
+  width: 8px;
+  border-radius: 4px;
+  background: var(--rail-blue-solid);
+}
+
+.eq-workspace .eq-console .eq-slider input[type='range']::-webkit-slider-thumb {
+  width: 40px;
+  height: 20px;
+  border: 1px solid var(--knob-border);
+  border-radius: 4px;
+  background:
+    linear-gradient(#4a2f0ab3, #4a2f0ab3) center / 32px 2px no-repeat,
+    var(--knob-gold);
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.eq-workspace .eq-console .eq-slider input[type='range']::-moz-range-thumb {
+  width: 40px;
+  height: 20px;
+  border: 1px solid var(--knob-border);
+  border-radius: 4px;
+  background:
+    linear-gradient(#4a2f0ab3, #4a2f0ab3) center / 32px 2px no-repeat,
+    var(--knob-gold);
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.eq-workspace .eq-console .eq-slider input[type='range']:hover::-webkit-slider-thumb {
+  transform: none;
+  filter: brightness(1.08);
+}
+
+.eq-workspace .eq-console .eq-slider input[type='range']:hover::-moz-range-thumb {
+  transform: none;
+  filter: brightness(1.08);
+}
+
+/* ---------- Wiedergabeliste: volle Breite unter der Konsole ---------- */
+.eq-workspace .eq-playlist-panel {
+  border-radius: 18px;
+}
+
+/* ---------- Player-Leiste im Konsolen-Look ---------- */
+.eq-workspace > .player-bar {
+  border: 1px solid #4a4f59;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #2c2f35, #1c1e22);
+  box-shadow:
+    0 20px 40px -10px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--console-text);
+}
+
+.eq-workspace .player-bar :is(.track-title, .pb-track .track-title) {
+  color: var(--console-text);
+}
+
+.eq-workspace .player-bar .track-time {
+  color: var(--console-muted);
+  font-family: inherit;
+}
+
+.eq-workspace .player-bar .player-bar-progress {
+  height: 6px;
+  background: #0f1216;
+}
+
+.eq-workspace .player-bar .player-bar-progress .progress-bar {
+  background: linear-gradient(90deg, #1f6fd1, #4fb6ff);
+  box-shadow: 0 0 8px rgba(79, 182, 255, 0.6);
+}
+
+.eq-workspace .player-bar .player-bar-progress .progress-thumb {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--knob-border);
+  background: linear-gradient(180deg, #f7dca0, #b07a2c);
+  opacity: 1;
+  transform: translateX(-50%) translateY(-50%) scale(1);
+}
+
+.eq-workspace .player-bar :is(.control-btn, .volume-icon-btn) {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--console-btn-border);
+  border-radius: 12px;
+  background: var(--console-btn);
+  color: #e6e9ee;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.eq-workspace .player-bar :is(.control-btn, .volume-icon-btn):hover:not(:disabled) {
+  border-color: #8c6a33;
+  background: var(--console-btn-hover);
+  color: #fff;
+}
+
+.eq-workspace .player-bar .control-btn.primary {
+  min-width: 56px;
+  border-color: var(--knob-border);
+  background: linear-gradient(180deg, #f7dca0, #d9a856 40%, #a8732a);
+  color: #2a1a04;
+}
+
+.eq-workspace .player-bar .control-btn.primary:hover:not(:disabled) {
+  border-color: var(--knob-border);
+  background: linear-gradient(180deg, #fbe5b4, #e2b465 40%, #b5803a);
+  color: #2a1a04;
+}
+
+.eq-workspace .player-bar .control-btn.active,
+.eq-workspace .player-bar .volume-icon-btn.muted {
+  border-color: #8c6a33;
+  background: var(--console-btn);
+  color: var(--console-gold);
+}
+
+.eq-workspace .player-bar .control-btn.danger {
+  color: #fca5a5;
+}
+
+.eq-workspace .player-bar .file-upload-label {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #b3833a;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #9c6c26, #7a5218 45%, #4a2f0a);
+  color: #fff;
+}
+
+.eq-workspace .player-bar .volume-slider input[type='range'] {
+  height: 6px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--rail-blue-solid) 0 var(--fill, 50%),
+    #0f1216 var(--fill, 50%)
+  );
+  box-shadow: inset 0 1px 2px #000;
+}
+
+.eq-workspace .player-bar .volume-slider input[type='range']::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #0f1216;
+}
+
+.eq-workspace .player-bar .volume-slider input[type='range']::-moz-range-progress {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rail-blue-solid);
+}
+
+.eq-workspace .player-bar .volume-slider input[type='range']::-webkit-slider-thumb {
+  width: 22px;
+  height: 14px;
+  border: 1px solid var(--knob-border);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f7dca0, #d9a856 40%, #b07a2c);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.eq-workspace .player-bar .volume-slider input[type='range']::-moz-range-thumb {
+  width: 22px;
+  height: 14px;
+  border: 1px solid var(--knob-border);
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f7dca0, #d9a856 40%, #b07a2c);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.eq-workspace .player-bar .volume-display {
+  color: var(--console-gold);
+  font-family: inherit;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Schmale Bildschirme ---------- */
+@media (max-width: 1024px) {
+  .eq-workspace .eq-console .equalizer-header {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+  }
+
+  .eq-workspace .eq-console .eq-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .eq-workspace .eq-console .eq-actions .preset-select {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .eq-workspace .eq-console {
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .eq-workspace .eq-console .eq-spectrum {
+    padding: 8px 8px 6px;
+  }
+
+  .eq-workspace .eq-console .eq-screen-head h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .eq-workspace .spectrum-axis {
+    display: none;
+  }
+
+  .eq-workspace .eq-console .eq-sliders {
+    padding: 10px 4px 0;
+    background:
+      linear-gradient(to top, #1b1d22 0 32px, #000 32px 33px, transparent 33px),
+      var(--metal-plate);
+  }
+
+  .eq-workspace .eq-console .eq-slider {
+    padding-top: 26px;
+  }
+
+  .eq-workspace .eq-console .gain-indicator {
+    min-width: 0;
+    width: calc(100% - 3px);
+    padding: 2px 0;
+    border-radius: 3px;
+    font-size: 0.625rem;
+  }
+
+  .eq-workspace .eq-console .gain-unit {
+    display: none;
+  }
+
+  .eq-workspace .eq-console .eq-slider-label {
+    height: 32px;
+    margin-top: 10px;
+    font-size: 0.625rem;
+  }
+
+  .eq-workspace .eq-console .eq-slider-label .freq-long {
+    display: none;
+  }
+
+  .eq-workspace .eq-console .eq-slider-label .freq-short {
+    display: inline;
+  }
+
+  .eq-workspace .eq-console .eq-slider input[type='range'] {
+    width: 6px;
+    height: 150px;
+  }
+
+  .eq-workspace .eq-console .eq-slider input[type='range']::-webkit-slider-thumb {
+    width: 20px;
+    height: 14px;
+    background:
+      linear-gradient(#4a2f0ab3, #4a2f0ab3) center / 14px 2px no-repeat,
+      var(--knob-gold);
+  }
+
+  .eq-workspace .eq-console .eq-slider input[type='range']::-moz-range-thumb {
+    width: 20px;
+    height: 14px;
+    background:
+      linear-gradient(#4a2f0ab3, #4a2f0ab3) center / 14px 2px no-repeat,
+      var(--knob-gold);
+  }
+}
