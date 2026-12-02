@@ -112,3 +112,16 @@ test('Titel der Werkzeugseite ist zweifarbig wie auf der Landingpage', () => {
   assert.match(header, /class="eq-title-accent"/)
   assert.match(header, /splitTitle\(t\('header\.title'\)\)/)
 })
+
+test('Kompakt: Konsole und Wiedergabeliste nebeneinander, Höhen folgen dem Viewport', () => {
+  assert.match(
+    css,
+    /\.eq-workspace \.eq-workbench\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) minmax\(230px, 24%\);/
+  )
+  assert.match(
+    css,
+    /@media \(max-width: 1024px\)\s*\{\s*\.eq-workspace \.eq-workbench\s*\{\s*grid-template-columns:\s*minmax\(0, 1fr\);/
+  )
+  assert.match(css, /\.eq-console \.visualizer-canvas\s*\{[^}]*height:\s*clamp\([^)]*vh/)
+  assert.match(css, /\.eq-slider input\[type='range'\]\s*\{[^}]*height:\s*clamp\([^)]*vh/)
+})
