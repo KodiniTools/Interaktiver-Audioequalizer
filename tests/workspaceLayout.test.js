@@ -6,18 +6,20 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 const app = read('src/App.vue')
 const css = read('src/assets/kodini-workspace-stage4.css')
 
-test('Werkzeugseite: Spektrum steht mit eigener Überschrift über EQ und Wiedergabeliste', () => {
+test('Werkzeugseite: Konsole mit Spektrum und EQ, Wiedergabeliste darunter', () => {
   assert.match(app, /:class="\{ 'eq-workspace': workspace \}"/)
+  const consoleAt = app.indexOf('<div class="eq-console">')
   const spectrum = app.indexOf('<section class="eq-spectrum"')
-  const grid = app.indexOf('<div class="bento-grid">')
-  assert.ok(spectrum > -1 && grid > spectrum, 'Reihenfolge Spektrum vor Bento-Grid')
+  const eq = app.indexOf('<AudioEqualizer')
+  const playlist = app.indexOf('<AudioPlaylist')
+  assert.ok(consoleAt > -1 && consoleAt < spectrum && spectrum < eq && eq < playlist, 'Reihenfolge')
   assert.match(
     app,
-    /<section class="eq-spectrum" aria-labelledby="eq-spectrum-title">\s*<h2 id="eq-spectrum-title">\{\{ i18n\.t\('visualizer\.title'\) \}\}<\/h2>\s*<AudioVisualizer class="visualizer-hero" \/>/
+    /<section class="eq-spectrum" aria-labelledby="eq-spectrum-title">\s*<div class="eq-screen-head">[\s\S]*?<h2 id="eq-spectrum-title">\{\{ i18n\.t\('visualizer\.title'\) \}\}<\/h2>[\s\S]*?<\/div>\s*<AudioVisualizer class="visualizer-hero" \/>/
   )
   assert.match(
     app,
-    /<div class="bento-grid">\s*<AudioEqualizer class="bento-main" \/>\s*<AudioPlaylist class="bento-side" \/>/
+    /<AudioEqualizer class="eq-console-panel" \/>\s*<\/div>\s*<AudioPlaylist class="eq-playlist-panel" \/>/
   )
 })
 

@@ -124,6 +124,7 @@
               type="range"
               min="0"
               max="100"
+              :style="{ '--fill': `${volume}%` }"
               aria-label="Volume control"
               @input="updateVolume"
             />

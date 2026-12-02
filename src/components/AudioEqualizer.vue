@@ -50,9 +50,15 @@
         :key="freq"
         class="eq-slider"
         :class="bandClass(index)"
+        :style="{ '--fill': fillPercent(currentGains[index]) }"
       >
-        <div :id="`gain${freq}`" class="gain-indicator">{{ currentGains[index] }} dB</div>
-        <label class="eq-slider-label">{{ formatFrequency(freq) }}</label>
+        <div :id="`gain${freq}`" class="gain-indicator">
+          {{ formatGain(currentGains[index]) }}<span class="gain-unit"> dB</span>
+        </div>
+        <label class="eq-slider-label" :for="`freq${freq}`">
+          <span class="freq-long">{{ formatFrequency(freq) }}</span>
+          <span class="freq-short" aria-hidden="true">{{ shortFrequencyLabel(freq) }}</span>
+        </label>
         <input
           :id="`freq${freq}`"
           type="range"
@@ -73,6 +79,7 @@
   import { useI18nStore } from '../stores/i18n'
   import { usePresetsStore } from '../stores/presets'
   import { useAudioEqualizer } from '../composables/useAudioEqualizer'
+  import { shortFrequencyLabel } from '../utils/spectrumBars'
 
   const i18nStore = useI18nStore()
   const t = i18nStore.t
@@ -105,12 +112,30 @@
   }
 
   /**
+   * dB readout with sign: +5, 0, −3 (typographic minus)
+   */
+  const formatGain = (gain) => {
+    const value = Number(gain) || 0
+    if (value > 0) return `+${value}`
+    if (value < 0) return `\u2212${Math.abs(value)}`
+    return '0'
+  }
+
+  /**
+   * Blue rail fill from the bottom up to the grip (range -40 … +40 dB).
+   */
+  const fillPercent = (gain) => {
+    const value = Math.min(40, Math.max(-40, Number(gain) || 0))
+    return `${((value + 40) / 80) * 100}%`
+  }
+
+  /**
    * Format frequency for display
    */
   const formatFrequency = (freq) => {
     if (freq >= 1000) {
       const kHz = freq / 1000
-      return `${kHz.toFixed(1)} kHz`.replace('.', ',')
+      return `${Number.isInteger(kHz) ? kHz : String(kHz).replace('.', ',')} kHz`
     }
     return `${freq} Hz`
   }

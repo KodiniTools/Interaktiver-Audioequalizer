@@ -6,6 +6,15 @@
       role="img"
       :aria-label="t('visualizer.ariaLabel')"
     ></canvas>
+    <div class="spectrum-axis" aria-hidden="true">
+      <span
+        v-for="[hz, label] in axisLabels"
+        :key="hz"
+        :style="{ left: `${logPosition(hz) * 100}%` }"
+      >
+        {{ label }}
+      </span>
+    </div>
   </div>
 </template>
 
@@ -14,6 +23,9 @@
   import { useI18nStore } from '../stores/i18n'
   import { useVisualizer } from '../composables/useVisualizer'
   import { useAudioEqualizer } from '../composables/useAudioEqualizer'
+  import { SPECTRUM_AXIS_LABELS, logPosition } from '../utils/spectrumBars'
+
+  const axisLabels = SPECTRUM_AXIS_LABELS
 
   const i18nStore = useI18nStore()
   const t = i18nStore.t

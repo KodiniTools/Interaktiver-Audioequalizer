@@ -1,32 +1,43 @@
 import { ref } from 'vue'
+import {
+  SPECTRUM_AXIS_LABELS,
+  barCountForWidth,
+  computeSpectrumBars,
+  logPosition,
+  updatePeaks,
+} from '../utils/spectrumBars'
 
 /**
- * Spectrum visualizer, ported 1:1 from Equalizer 19 (src/components/Visualization.vue).
+ * Spectrum visualizer in the console look of the landing page:
+ * many narrow cyan-to-blue bars with glow and peak caps on a dark display
+ * with grid lines, log frequency axis 32 Hz … 16 kHz.
  *
- * - One mode: vertical frequency bars, gradient from --accent-primary (top)
- *   to --accent-secondary (bottom), drawn on --secondary-bg.
- * - Colours are read from the design tokens on every frame, so a theme switch
- *   is picked up without a restart.
- * - Internal canvas resolution: container width - 50 x 200 (as in Equalizer 19);
- *   the displayed height comes from CSS (.visualizer-canvas).
+ * - The display stays dark in both themes (it is part of the console).
+ * - The canvas is sized to its CSS box × devicePixelRatio, so thin bars stay sharp.
  */
 
 // Analyser settings of Equalizer 19 (useAudioEngine.js)
 export const VISUALIZER_FFT_SIZE = 2048
 export const VISUALIZER_SMOOTHING = 0.8
+// Headroom above the Web Audio default (-30 dB), so loud mixes do not clip the bars
+export const VISUALIZER_MAX_DB = -15
 
 const CANVAS_HEIGHT = 200
 const CANVAS_WIDTH_FALLBACK = 800
-const CONTAINER_INSET = 50
+const GRID_ROWS = 5
 
-function getThemeColors() {
-  const style = getComputedStyle(document.documentElement)
-  return {
-    bg: style.getPropertyValue('--secondary-bg').trim() || '#1a1a22',
-    accent: style.getPropertyValue('--accent-primary').trim() || '#d4a257',
-    accentAlt: style.getPropertyValue('--accent-secondary').trim() || '#086a80',
-    textMuted: style.getPropertyValue('--text-muted').trim() || '#7a8da0',
-  }
+const SCREEN = {
+  bgTop: '#1d2430',
+  bgBottom: '#151a22',
+  grid: 'rgba(120, 170, 230, 0.18)',
+  gridSoft: 'rgba(120, 170, 230, 0.07)',
+  barTop: '#7ff3f8',
+  barMid: '#3cc4ec',
+  barLow: '#2a7fd6',
+  barBase: '#1f5fb8',
+  glow: 'rgba(80, 210, 240, 0.45)',
+  cap: '#b9f6ff',
+  text: '#9aa3b0',
 }
 
 export function useVisualizer() {
@@ -36,14 +47,18 @@ export function useVisualizer() {
   let animationId = null
   let emptyText = ''
 
+  let peaks = []
+
   const resizeCanvas = () => {
     if (!canvas.value) return
-    const container = canvas.value.parentElement
-    const width = container
-      ? Math.max(container.clientWidth - CONTAINER_INSET, 100)
-      : CANVAS_WIDTH_FALLBACK
-    if (canvas.value.width !== width) canvas.value.width = width
-    if (canvas.value.height !== CANVAS_HEIGHT) canvas.value.height = CANVAS_HEIGHT
+    const el = canvas.value
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const cssWidth = el.clientWidth || el.parentElement?.clientWidth || CANVAS_WIDTH_FALLBACK
+    const cssHeight = el.clientHeight || CANVAS_HEIGHT
+    const width = Math.max(Math.round(cssWidth * dpr), 100)
+    const height = Math.max(Math.round(cssHeight * dpr), 60)
+    if (el.width !== width) el.width = width
+    if (el.height !== height) el.height = height
   }
 
   /**
@@ -66,6 +81,7 @@ export function useVisualizer() {
     if (!analyser) return false
     analyser.fftSize = VISUALIZER_FFT_SIZE
     analyser.smoothingTimeConstant = VISUALIZER_SMOOTHING
+    analyser.maxDecibels = VISUALIZER_MAX_DB
     analyserNode.value = analyser
     return true
   }
@@ -83,6 +99,33 @@ export function useVisualizer() {
     return data
   }
 
+  const drawScreen = (ctx, w, h, dpr) => {
+    const bg = ctx.createLinearGradient(0, 0, 0, h)
+    bg.addColorStop(0, SCREEN.bgTop)
+    bg.addColorStop(1, SCREEN.bgBottom)
+    ctx.fillStyle = bg
+    ctx.fillRect(0, 0, w, h)
+
+    ctx.lineWidth = Math.max(1, Math.round(dpr))
+    ctx.strokeStyle = SCREEN.gridSoft
+    ctx.beginPath()
+    for (const [hz] of SPECTRUM_AXIS_LABELS) {
+      const x = Math.round(logPosition(hz) * w) + 0.5
+      ctx.moveTo(x, 0)
+      ctx.lineTo(x, h)
+    }
+    ctx.stroke()
+
+    ctx.strokeStyle = SCREEN.grid
+    ctx.beginPath()
+    for (let r = 1; r < GRID_ROWS; r++) {
+      const y = Math.round((h * r) / GRID_ROWS) + 0.5
+      ctx.moveTo(0, y)
+      ctx.lineTo(w, y)
+    }
+    ctx.stroke()
+  }
+
   const draw = () => {
     if (!isRunning.value) return
     animationId = requestAnimationFrame(draw)
@@ -91,34 +134,63 @@ export function useVisualizer() {
     const ctx = el?.getContext('2d')
     if (!ctx) return
 
-    const colors = getThemeColors()
+    resizeCanvas()
+    const w = el.width
+    const h = el.height
+    const dpr = w / Math.max(el.clientWidth || w, 1)
     const dataArray = getFrequencyData()
 
-    ctx.fillStyle = colors.bg
-    ctx.fillRect(0, 0, el.width, el.height)
+    drawScreen(ctx, w, h, dpr)
 
     if (dataArray.length === 0) {
-      ctx.fillStyle = colors.textMuted
+      peaks = []
+      ctx.fillStyle = SCREEN.text
       ctx.font = "400 14px 'Supreme', sans-serif"
       ctx.textAlign = 'center'
-      ctx.fillText(emptyText, el.width / 2, el.height / 2)
+      ctx.textBaseline = 'middle'
+      ctx.save()
+      ctx.scale(dpr, dpr)
+      ctx.fillText(emptyText, w / dpr / 2, h / dpr / 2)
+      ctx.restore()
       return
     }
 
-    const barWidth = (el.width / dataArray.length) * 2
-    let x = 0
+    const sampleRate = analyserNode.value?.context?.sampleRate || 44100
+    const count = barCountForWidth(w / dpr)
+    const bars = computeSpectrumBars(dataArray, sampleRate, count)
+    updatePeaks(peaks, bars)
 
-    for (let i = 0; i < dataArray.length; i++) {
-      const barHeight = (dataArray[i] / 255) * el.height
+    const padX = 8 * dpr
+    const padTop = 10 * dpr
+    const padBottom = 6 * dpr
+    const usableH = h - padTop - padBottom
+    const slot = (w - 2 * padX) / count
+    const gap = Math.max(1, Math.round(slot * 0.28))
+    const barW = Math.max(1, slot - gap)
+    const baseY = h - padBottom
 
-      const gradient = ctx.createLinearGradient(0, el.height - barHeight, 0, el.height)
-      gradient.addColorStop(0, colors.accent)
-      gradient.addColorStop(1, colors.accentAlt)
+    const grad = ctx.createLinearGradient(0, padTop, 0, baseY)
+    grad.addColorStop(0, SCREEN.barTop)
+    grad.addColorStop(0.3, SCREEN.barMid)
+    grad.addColorStop(0.75, SCREEN.barLow)
+    grad.addColorStop(1, SCREEN.barBase)
 
-      ctx.fillStyle = gradient
-      ctx.fillRect(x, el.height - barHeight, barWidth, barHeight)
+    ctx.save()
+    ctx.fillStyle = grad
+    ctx.shadowColor = SCREEN.glow
+    ctx.shadowBlur = 6 * dpr
+    for (let i = 0; i < count; i++) {
+      const bh = Math.max(dpr, bars[i] * usableH)
+      ctx.fillRect(padX + i * slot, baseY - bh, barW, bh)
+    }
+    ctx.restore()
 
-      x += barWidth + 1
+    ctx.fillStyle = SCREEN.cap
+    const capH = Math.max(1, Math.round(2 * dpr))
+    for (let i = 0; i < count; i++) {
+      if (peaks[i] <= 0.02) continue
+      const y = baseY - peaks[i] * usableH - capH - dpr
+      ctx.fillRect(padX + i * slot, y, barW, capH)
     }
   }
 
@@ -144,6 +216,7 @@ export function useVisualizer() {
     window.removeEventListener('resize', resizeCanvas)
     analyserNode.value = null
     canvas.value = null
+    peaks = []
   }
 
   return {
