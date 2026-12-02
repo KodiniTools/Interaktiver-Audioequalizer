@@ -6,20 +6,24 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 const app = read('src/App.vue')
 const css = read('src/assets/kodini-workspace-stage4.css')
 
-test('Werkzeugseite: Konsole mit Spektrum und EQ, Wiedergabeliste darunter', () => {
+test('Werkzeugseite: Konsole mit Spektrum und EQ, Wiedergabeliste daneben', () => {
   assert.match(app, /:class="\{ 'eq-workspace': workspace \}"/)
+  const bench = app.indexOf('<div class="eq-workbench">')
   const consoleAt = app.indexOf('<div class="eq-console">')
   const spectrum = app.indexOf('<section class="eq-spectrum"')
   const eq = app.indexOf('<AudioEqualizer')
   const playlist = app.indexOf('<AudioPlaylist')
-  assert.ok(consoleAt > -1 && consoleAt < spectrum && spectrum < eq && eq < playlist, 'Reihenfolge')
+  assert.ok(
+    bench > -1 && bench < consoleAt && consoleAt < spectrum && spectrum < eq && eq < playlist,
+    'Reihenfolge'
+  )
   assert.match(
     app,
     /<section class="eq-spectrum" aria-labelledby="eq-spectrum-title">\s*<div class="eq-screen-head">[\s\S]*?<h2 id="eq-spectrum-title">\{\{ i18n\.t\('visualizer\.title'\) \}\}<\/h2>[\s\S]*?<\/div>\s*<AudioVisualizer class="visualizer-hero" \/>/
   )
   assert.match(
     app,
-    /<AudioEqualizer class="eq-console-panel" \/>\s*<\/div>\s*<AudioPlaylist class="eq-playlist-panel" \/>/
+    /<AudioEqualizer class="eq-console-panel" \/>\s*<\/div>\s*<AudioPlaylist class="eq-playlist-panel" \/>\s*<\/div>/
   )
 })
 
