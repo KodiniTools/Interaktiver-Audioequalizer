@@ -20,6 +20,10 @@ const unescape = (value) =>
     .replace(/&amp;/g, '&')
 const pick = (source, pattern) => unescape(source.match(pattern)?.[1] ?? '')
 const headOf = (source) => source.slice(0, source.search(/<\/head>/i))
+/** Body ohne die statische H1 im App-Container (die ist je Sprache verschieden). */
+const bodyOf = (source) =>
+  source.slice(source.search(/<\/head>/i)).replace(/(<div id="app">)<h1>[^<]*<\/h1>/, '$1')
+const h1Of = (source) => pick(source, /<div id="app"><h1>([^<]*)<\/h1><\/div>/)
 const title = (source) => pick(headOf(source), /<title[^>]*>([\s\S]*?)<\/title>/i)
 const lang = (source) => pick(source, /<html\b[^>]*\slang="([^"]*)"/i)
 const meta = (source, name) =>
@@ -58,7 +62,7 @@ test('englische Fassung: Open Graph und Twitter folgen, soweit vorhanden', () =>
 test('hreflang, Body und SSI-Includes bleiben unverändert', () => {
   assert.equal(hreflangs(html).length, 3)
   assert.deepEqual(hreflangs(en), hreflangs(html))
-  assert.equal(en.slice(en.search(/<\/head>/i)), html.slice(html.search(/<\/head>/i)))
+  assert.equal(bodyOf(en), bodyOf(html))
   const includes = (source) => source.match(/<!--\s*#include [^>]*-->/g) ?? []
   assert.deepEqual(includes(en), includes(html))
 })
@@ -92,4 +96,28 @@ test('maskiert Sonderzeichen und bricht bei fehlenden oder doppelten Pflicht-Tag
     /description/
   )
   assert.throws(() => localizeHtml('<html lang="de"><title>x</title>', head), /head/)
+})
+
+test('H1 steht je Sprache schon im HTML, Vue ersetzt sie beim Start', () => {
+  assert.equal(h1Of(html), DE.h1)
+  assert.equal(h1Of(en), EN.h1)
+  assert.equal((en.match(/<h1/g) ?? []).length, 1)
+})
+
+test('H1 entspricht header.title der App (Übersetzungen im Store)', () => {
+  const store = readFileSync(new URL('../src/stores/i18n.js', import.meta.url), 'utf8')
+  const titles = [...store.matchAll(/header: \{\s*title: '([^']+)'/g)].map((m) => m[1])
+  assert.deepEqual(titles, [DE.h1, EN.h1])
+})
+
+test('Container mit fremdem Inhalt oder ohne #app bricht ab', () => {
+  const page = (body) =>
+    `<html lang="de"><head><title>T</title><meta name="description" content="D">` +
+    `<link rel="canonical" href="${DE_URL}"></head><body>${body}</body></html>`
+  const head = { lang: 'en', title: 'T', description: 'D', canonical: EN_URL, h1: 'H' }
+  assert.ok(
+    localizeHtml(page('<div id="app"></div>'), head).includes('<div id="app"><h1>H</h1></div>')
+  )
+  assert.throws(() => localizeHtml(page('<div id="app"><p>x</p></div>'), head), /id="app"/)
+  assert.throws(() => localizeHtml(page(''), head), /id="app"/)
 })
