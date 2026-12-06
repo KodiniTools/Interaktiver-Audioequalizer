@@ -6,13 +6,14 @@ import {
   logPosition,
   updatePeaks,
 } from '../utils/spectrumBars'
+import { spectrumScreenFor } from '../config/spectrumPalette'
 
 /**
  * Spectrum visualizer in the console look of the landing page:
  * many narrow cyan-to-blue bars with glow and peak caps on a dark display
  * with grid lines, log frequency axis 32 Hz … 16 kHz.
  *
- * - The display stays dark in both themes (it is part of the console).
+ * - Dark theme: dark display; light theme: light display (colours in config/spectrumPalette.js).
  * - The canvas is sized to its CSS box × devicePixelRatio, so thin bars stay sharp.
  */
 
@@ -25,20 +26,6 @@ export const VISUALIZER_MAX_DB = -15
 const CANVAS_HEIGHT = 200
 const CANVAS_WIDTH_FALLBACK = 800
 const GRID_ROWS = 5
-
-const SCREEN = {
-  bgTop: '#1d2430',
-  bgBottom: '#151a22',
-  grid: 'rgba(120, 170, 230, 0.18)',
-  gridSoft: 'rgba(120, 170, 230, 0.07)',
-  barTop: '#7ff3f8',
-  barMid: '#3cc4ec',
-  barLow: '#2a7fd6',
-  barBase: '#1f5fb8',
-  glow: 'rgba(80, 210, 240, 0.45)',
-  cap: '#b9f6ff',
-  text: '#9aa3b0',
-}
 
 export function useVisualizer() {
   const canvas = ref(null)
@@ -99,15 +86,15 @@ export function useVisualizer() {
     return data
   }
 
-  const drawScreen = (ctx, w, h, dpr) => {
+  const drawScreen = (ctx, w, h, dpr, screen) => {
     const bg = ctx.createLinearGradient(0, 0, 0, h)
-    bg.addColorStop(0, SCREEN.bgTop)
-    bg.addColorStop(1, SCREEN.bgBottom)
+    bg.addColorStop(0, screen.bgTop)
+    bg.addColorStop(1, screen.bgBottom)
     ctx.fillStyle = bg
     ctx.fillRect(0, 0, w, h)
 
     ctx.lineWidth = Math.max(1, Math.round(dpr))
-    ctx.strokeStyle = SCREEN.gridSoft
+    ctx.strokeStyle = screen.gridSoft
     ctx.beginPath()
     for (const [hz] of SPECTRUM_AXIS_LABELS) {
       const x = Math.round(logPosition(hz) * w) + 0.5
@@ -116,7 +103,7 @@ export function useVisualizer() {
     }
     ctx.stroke()
 
-    ctx.strokeStyle = SCREEN.grid
+    ctx.strokeStyle = screen.grid
     ctx.beginPath()
     for (let r = 1; r < GRID_ROWS; r++) {
       const y = Math.round((h * r) / GRID_ROWS) + 0.5
@@ -140,11 +127,13 @@ export function useVisualizer() {
     const dpr = w / Math.max(el.clientWidth || w, 1)
     const dataArray = getFrequencyData()
 
-    drawScreen(ctx, w, h, dpr)
+    // Theme sitzt als data-theme auf dem App-Wrapper; pro Frame lesen, damit ein Wechsel sofort greift.
+    const screen = spectrumScreenFor(el.closest('[data-theme]')?.getAttribute('data-theme'))
+    drawScreen(ctx, w, h, dpr, screen)
 
     if (dataArray.length === 0) {
       peaks = []
-      ctx.fillStyle = SCREEN.text
+      ctx.fillStyle = screen.text
       ctx.font = "400 14px 'Supreme', sans-serif"
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
@@ -170,14 +159,14 @@ export function useVisualizer() {
     const baseY = h - padBottom
 
     const grad = ctx.createLinearGradient(0, padTop, 0, baseY)
-    grad.addColorStop(0, SCREEN.barTop)
-    grad.addColorStop(0.3, SCREEN.barMid)
-    grad.addColorStop(0.75, SCREEN.barLow)
-    grad.addColorStop(1, SCREEN.barBase)
+    grad.addColorStop(0, screen.barTop)
+    grad.addColorStop(0.3, screen.barMid)
+    grad.addColorStop(0.75, screen.barLow)
+    grad.addColorStop(1, screen.barBase)
 
     ctx.save()
     ctx.fillStyle = grad
-    ctx.shadowColor = SCREEN.glow
+    ctx.shadowColor = screen.glow
     ctx.shadowBlur = 6 * dpr
     for (let i = 0; i < count; i++) {
       const bh = Math.max(dpr, bars[i] * usableH)
@@ -185,7 +174,7 @@ export function useVisualizer() {
     }
     ctx.restore()
 
-    ctx.fillStyle = SCREEN.cap
+    ctx.fillStyle = screen.cap
     const capH = Math.max(1, Math.round(2 * dpr))
     for (let i = 0; i < count; i++) {
       if (peaks[i] <= 0.02) continue

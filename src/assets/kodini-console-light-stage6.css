@@ -1,0 +1,201 @@
+/*
+ * Heller Modus der Werkzeugseite (Etappe 6): Konsole, Spektrum-Display,
+ * Metallplatte und Player-Leiste werden im hellen Theme hell.
+ * Nur Selektoren unter .eq-workspace[data-theme='light'] – der dunkle Modus bleibt unverändert.
+ * Kontraste (WCAG 2.2 AA): Text >= 4.5:1, Bedienelemente/Grafik >= 3:1,
+ * geprüft in tests/lightConsole.test.js.
+ */
+.eq-workspace[data-theme='light'] {
+  --console-bg: linear-gradient(180deg, #fbfaf6, #ece8df);
+  --console-border: #b9b1a1;
+  --console-text: #1f2430;
+  --console-muted: #4f5866;
+  --console-gold: #7a4f0e;
+  --console-btn: linear-gradient(180deg, #ffffff, #f1ede5);
+  --console-btn-hover: linear-gradient(180deg, #ffffff, #e9e3d6);
+  --console-btn-border: #776f60;
+  --console-shadow: 0 24px 48px -26px rgba(60, 45, 20, 0.35);
+  --console-danger: #b42318;
+  --light-screen-bg: #f4f7fb;
+  --light-strip: #e9e5dc;
+  --rail-dark: #4a5160;
+  --rail-blue-solid: #1660b8;
+  --metal-plate:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.18) 0 1px,
+      rgba(0, 0, 0, 0.025) 1px 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(
+      90deg,
+      #c3c7cd 0%,
+      #e4e6e9 18%,
+      #f6f7f8 32%,
+      #dcdee2 50%,
+      #eef0f2 66%,
+      #d0d3d8 84%,
+      #c3c7cd 100%
+    );
+}
+
+/* ---------- Konsole ---------- */
+.eq-workspace[data-theme='light'] .eq-console {
+  box-shadow:
+    var(--console-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.eq-workspace[data-theme='light'] .eq-console .eq-spectrum {
+  border-color: #c9c1b0;
+  background: linear-gradient(180deg, #ffffff, #f1ede5);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 6px rgba(60, 45, 20, 0.12);
+}
+
+.eq-workspace[data-theme='light'] .eq-console .visualizer-canvas {
+  border-color: #9aa6b5;
+  background: var(--light-screen-bg);
+  box-shadow: inset 0 1px 3px rgba(20, 40, 70, 0.12);
+}
+
+.eq-workspace[data-theme='light'] .eq-console :is(.preset-select, .reset-btn) {
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 2px rgba(60, 45, 20, 0.12);
+}
+
+.eq-workspace[data-theme='light'] .eq-console .preset-select option,
+.eq-workspace[data-theme='light'] .eq-console .preset-select optgroup {
+  background: #ffffff;
+  color: var(--console-text);
+}
+
+.eq-workspace[data-theme='light'] .eq-console .reset-btn.danger-btn {
+  color: var(--console-danger);
+}
+
+/* Helle Metallplatte mit heller Frequenzleiste */
+.eq-workspace[data-theme='light'] .eq-console .eq-sliders {
+  border-color: #a9adb4;
+  background:
+    linear-gradient(to top, var(--light-strip) 0 34px, #776f60 34px 35px, transparent 35px),
+    var(--metal-plate);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 10px rgba(60, 45, 20, 0.16);
+}
+
+.eq-workspace[data-theme='light'] .eq-console .gain-indicator {
+  border-color: rgba(31, 36, 48, 0.25);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.eq-workspace[data-theme='light'] .eq-console .eq-slider-label {
+  color: var(--console-text);
+}
+
+.eq-workspace[data-theme='light'] .eq-console .eq-slider input[type='range'] {
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.45),
+    0 1px 0 #ffffff;
+}
+
+.eq-workspace[data-theme='light'] .eq-console .eq-slider input[type='range']::-webkit-slider-thumb {
+  box-shadow:
+    0 2px 3px rgba(60, 45, 20, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.eq-workspace[data-theme='light'] .eq-console .eq-slider input[type='range']::-moz-range-thumb {
+  box-shadow:
+    0 2px 3px rgba(60, 45, 20, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Player-Leiste ---------- */
+.eq-workspace[data-theme='light'] > .player-bar {
+  border-color: var(--console-border);
+  background: var(--console-bg);
+  box-shadow:
+    0 16px 32px -14px rgba(60, 45, 20, 0.3),
+    inset 0 1px 0 #ffffff;
+}
+
+.eq-workspace[data-theme='light'] .player-bar .player-bar-progress {
+  background: #6b7585;
+}
+
+.eq-workspace[data-theme='light'] .player-bar .player-bar-progress .progress-bar {
+  background: var(--rail-blue-solid);
+  box-shadow: none;
+}
+
+.eq-workspace[data-theme='light'] .player-bar :is(.control-btn, .volume-icon-btn) {
+  color: var(--console-text);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 2px rgba(60, 45, 20, 0.12);
+}
+
+.eq-workspace[data-theme='light']
+  .player-bar
+  :is(.control-btn, .volume-icon-btn):hover:not(:disabled) {
+  color: #000;
+}
+
+.eq-workspace[data-theme='light'] .player-bar .control-btn.active,
+.eq-workspace[data-theme='light'] .player-bar .volume-icon-btn.muted {
+  color: var(--console-gold);
+  box-shadow: inset 0 0 0 1px #8c6a33;
+}
+
+.eq-workspace[data-theme='light'] .player-bar .control-btn.danger {
+  color: var(--console-danger);
+}
+
+.eq-workspace[data-theme='light'] .player-bar .volume-slider input[type='range'] {
+  background: linear-gradient(
+    90deg,
+    var(--rail-blue-solid) 0 var(--fill, 50%),
+    #6b7585 var(--fill, 50%)
+  );
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.eq-workspace[data-theme='light'] .player-bar .volume-slider input[type='range']::-moz-range-track {
+  background: #6b7585;
+}
+
+.eq-workspace[data-theme='light']
+  .player-bar
+  .volume-slider
+  input[type='range']::-webkit-slider-thumb {
+  box-shadow: 0 1px 3px rgba(60, 45, 20, 0.4);
+}
+
+.eq-workspace[data-theme='light'] .player-bar .volume-slider input[type='range']::-moz-range-thumb {
+  box-shadow: 0 1px 3px rgba(60, 45, 20, 0.4);
+}
+
+/* ---------- Fokus: deutlich sichtbar auf hellen Flächen ---------- */
+.eq-workspace[data-theme='light']
+  :is(.eq-console, .player-bar)
+  :is(button, select, input[type='range']):focus-visible,
+.eq-workspace[data-theme='light']
+  .player-bar
+  .file-upload
+  input:focus-visible
+  + .file-upload-label {
+  outline: 2px solid var(--landing-focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .eq-workspace[data-theme='light'] .eq-console .eq-sliders {
+    background:
+      linear-gradient(to top, var(--light-strip) 0 32px, #776f60 32px 33px, transparent 33px),
+      var(--metal-plate);
+  }
+}
