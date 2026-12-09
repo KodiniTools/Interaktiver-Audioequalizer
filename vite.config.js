@@ -35,9 +35,39 @@ function localizedIndexHtml() {
   }
 }
 
+/**
+ * Vite 5 schreibt `imagesrcset` von <link rel="preload"> in index.html nicht um.
+ * Dieses Plugin ersetzt dort /src/assets/<datei> durch die gehashte Build-URL.
+ */
+function preloadImagesrcset() {
+  let base = '/'
+  return {
+    name: 'preload-imagesrcset',
+    apply: 'build',
+    configResolved(config) {
+      base = config.base
+    },
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        return html.replace(/imagesrcset="([^"]*)"/g, (_match, srcset) => {
+          const rewritten = srcset.replace(/\/src\/assets\/([^\s,]+)/g, (_m, file) => {
+            const asset = Object.values(ctx.bundle ?? {}).find(
+              (chunk) => chunk.type === 'asset' && chunk.name === file
+            )
+            if (!asset) throw new Error(`preload-imagesrcset: ${file} fehlt im Bundle`)
+            return base + asset.fileName
+          })
+          return `imagesrcset="${rewritten}"`
+        })
+      },
+    },
+  }
+}
+
 export default defineConfig({
   base: '/audioequalizer/', // ⚠️ CRITICAL: For subdirectory deployment
-  plugins: [vue(), localizedIndexHtml()],
+  plugins: [vue(), preloadImagesrcset(), localizedIndexHtml()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

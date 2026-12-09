@@ -14,6 +14,8 @@
         <img
           class="eq-landing-image"
           :src="heroImage"
+          :srcset="heroSrcset"
+          :sizes="HERO_IMAGE_SIZES"
           :alt="copy.imageAlt"
           width="1280"
           height="720"
@@ -39,6 +41,10 @@
 <script setup>
   import { computed } from 'vue'
   import heroImage from '../assets/equalizer-hero.webp'
+  import hero480 from '../assets/equalizer-hero-480.webp'
+  import hero720 from '../assets/equalizer-hero-720.webp'
+  import hero960 from '../assets/equalizer-hero-960.webp'
+  import { HERO_IMAGE_SIZES, heroSrcset as buildHeroSrcset } from '../config/heroImage'
   import { useI18nStore } from '../stores/i18n'
   import { LANDING_COPY, splitTitle } from '../config/landingCopy'
   import { OVERVIEW_ANCHOR_ID } from '../config/pageNavigation'
@@ -50,4 +56,5 @@
   /** Titel zweifarbig: erstes Wort (Gold) und Rest (Logo-Blau). */
   const titleParts = computed(() => splitTitle(t('header.title')))
   const ctaHref = computed(() => pageHref(workspacePath, i18n.currentLang))
+  const heroSrcset = buildHeroSrcset({ 480: hero480, 720: hero720, 960: hero960, 1280: heroImage })
 </script>
