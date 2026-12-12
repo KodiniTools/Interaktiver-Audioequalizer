@@ -19,10 +19,16 @@ const translations = {
       stop: 'Stopp',
       forward: 'Weiter',
       shuffle: 'Zufallswiedergabe',
-      loop: 'Wiederholen',
+      loop: 'Titel wiederholen',
       deleteAll: 'Alle Dateien löschen',
       mute: 'Stummschalten',
       unmute: 'Ton einschalten',
+    },
+    errors: {
+      unplayable:
+        'Diese Datei kann Ihr Browser nicht abspielen. Wandeln Sie sie zum Beispiel mit dem Audiokonverter in MP3 um.',
+      init: 'Fehler beim Initialisieren des Audio-Systems. Bitte versuchen Sie es erneut.',
+      connect: 'Fehler beim Verbinden des Audio-Elements. Bitte laden Sie die Seite neu.',
     },
     visualizer: {
       title: 'Audio-Visualisierer',
@@ -105,10 +111,16 @@ const translations = {
       stop: 'Stop',
       forward: 'Next',
       shuffle: 'Shuffle',
-      loop: 'Loop',
+      loop: 'Repeat track',
       deleteAll: 'Delete All Files',
       mute: 'Mute',
       unmute: 'Unmute',
+    },
+    errors: {
+      unplayable:
+        'Your browser cannot play this file. Convert it to MP3, for example with the Audio Converter.',
+      init: 'Error initialising the audio system. Please try again.',
+      connect: 'Error connecting the audio element. Please reload the page.',
     },
     visualizer: {
       title: 'Audio Visualizer',

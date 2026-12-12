@@ -30,6 +30,7 @@
         <span v-if="audioStore.hasFiles" class="track-time">
           {{ formatTime(audioStore.currentTime) }} / {{ formatTime(audioStore.duration) }}
         </span>
+        <span v-if="playError" class="track-error" role="alert">{{ t('errors.unplayable') }}</span>
       </div>
 
       <!-- Center: transport controls -->
@@ -80,7 +81,7 @@
           class="control-btn"
           :class="{ active: audioStore.isLoop }"
           :title="t('controls.loop')"
-          aria-label="Loop playlist"
+          :aria-label="t('controls.loop')"
           :disabled="!audioStore.hasFiles"
           @click="audioStore.toggleLoop"
         >
@@ -166,6 +167,8 @@
   const currentObjectURL = ref(null)
   const isMuted = ref(false)
   const volumeBeforeMute = ref(audioStore.volume)
+  // true, wenn der Browser den aktuellen Titel nicht abspielen kann (sichtbare Meldung in der Leiste)
+  const playError = ref(false)
 
   // Computed properties for progress bar
   const currentTrackName = computed(() => {
@@ -237,6 +240,8 @@
   const handleError = (e) => {
     if (!audioElement.value) return
     console.error('❌ Audio error:', e)
+    // Nur Fehler des aktuell gesetzten Titels melden, nicht das Leeren der Quelle (src = '').
+    if (currentObjectURL.value && audioElement.value.error) playError.value = true
     console.error('   Error code:', audioElement.value.error?.code)
     console.error('   Error message:', audioElement.value.error?.message)
   }
@@ -275,7 +280,7 @@
       console.log('🎵 First file upload - initializing AudioContext...')
       if (!initAudioContext()) {
         console.error('❌ Failed to initialize AudioContext')
-        alert('Fehler beim Initialisieren des Audio-Systems. Bitte versuchen Sie es erneut.')
+        alert(t('errors.init'))
         return
       }
 
@@ -284,7 +289,7 @@
       const connected = connectAudioElement(audioElement.value)
       if (!connected) {
         console.error('❌ Failed to connect audio element')
-        alert('Fehler beim Verbinden des Audio-Elements')
+        alert(t('errors.connect'))
         return
       }
 
@@ -297,6 +302,8 @@
     // track is already loaded does not interrupt playback.
     audioStore.addFiles(files)
     console.log(`📋 Total tracks: ${audioStore.trackCount}`)
+    // Eingabe leeren, damit dieselbe Datei direkt erneut gewählt werden kann (addFiles hat kopiert).
+    event.target.value = ''
   }
 
   // Load current track
@@ -315,6 +322,8 @@
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
     console.log(`📀 Loading track: ${currentFile.name}`)
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
+
+    playError.value = false
 
     try {
       // Revoke previous object URL to prevent memory leaks
@@ -379,6 +388,7 @@
       console.error('❌ ERROR LOADING TRACK:', error)
       console.error('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
       console.error('Error details:', error.message)
+      if (audioElement.value?.error) playError.value = true
     }
   }
 
@@ -390,14 +400,14 @@
     if (!initialized.value) {
       console.log('⚠️ AudioContext not initialized yet')
       if (!initAudioContext()) {
-        alert('Fehler beim Initialisieren des Audio-Systems')
+        alert(t('errors.init'))
         return
       }
 
       // Connect audio element
       const connected = connectAudioElement(audioElement.value)
       if (!connected) {
-        alert('Fehler beim Verbinden des Audio-Elements')
+        alert(t('errors.connect'))
         return
       }
 
@@ -421,6 +431,8 @@
       const success = await play()
       if (success) {
         audioStore.setPlaying(true)
+      } else if (audioElement.value?.error) {
+        playError.value = true
       }
     }
   }
@@ -464,6 +476,7 @@
       }
 
       audioStore.clearAll()
+      playError.value = false
       // NOTE: Keep initialized = true because the audio element
       // is already connected to AudioContext (can't reconnect)
     }
@@ -513,6 +526,7 @@
         console.log('⏹️ No current track — stopping playback')
         stop()
         audioStore.setPlaying(false)
+        playError.value = false
         if (currentObjectURL.value) {
           URL.revokeObjectURL(currentObjectURL.value)
           currentObjectURL.value = null
