@@ -16,7 +16,7 @@ test('Abschnitt «Weitere Audiotools» verlinkt sechs Werkzeuge inkl. Visualizer
     [
       ['modernPlayer', 'https://kodinitools.com/modernermusikplayer/'],
       ['playlistGen', 'https://kodinitools.com/playlist_generator/'],
-      ['ultimatePlayer', 'https://kodinitools.com/ultimativermusikplayer/'],
+      ['ultimatePlayer', 'https://kodinitools.com/ultimativer-musikplayer/'],
       ['converter', 'https://kodinitools.com/audiokonverter/'],
       ['audioVisualizer', 'https://kodinitools.com/visualizer/'],
       ['audioCutter', 'https://kodinitools.com/audio-cutter/'],

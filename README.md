@@ -4,10 +4,10 @@ Eine moderne, professionelle Audio-Equalizer-Anwendung gebaut mit Vue 3, Vite un
 
 ## ✨ Features
 
-- **15-Band Equalizer** mit präziser Frequenzkontrolle (25 Hz - 16.7 kHz)
-- **Audio-Visualisierung** mit mehreren Modi (Spectrum, Waveform, Circular, 3D Bars)
-- **Playlist-Management** mit Shuffle und Loop
-- **Dynamische Pegelanpassung** für konsistente Lautstärke
+- **15-Band Equalizer** von 32 Hz bis 16 kHz, je ±40 dB
+- **Presets**: 10 Vorlagen und eigene Presets (im Browser gespeichert)
+- **Live-Spektrum** (Balken mit Spitzenmarken, 32 Hz bis 16 kHz)
+- **Wiedergabeliste** mit Zufallswiedergabe und Titel-Wiederholung
 - **Dark/Light Theme** Support
 - **Mehrsprachigkeit** (Deutsch/English)
 - **Vollständig Responsive** Design
@@ -36,7 +36,6 @@ audio-equalizer-vue/
 ├── src/
 │   ├── assets/          # CSS und statische Assets
 │   ├── components/      # Vue-Komponenten
-│   │   ├── AppControls.vue
 │   │   ├── AppHeader.vue
 │   │   ├── AudioPlayer.vue
 │   │   ├── AudioVisualizer.vue
@@ -50,7 +49,10 @@ audio-equalizer-vue/
 │   ├── stores/          # Pinia Stores
 │   │   ├── theme.js
 │   │   ├── i18n.js
+│   │   ├── presets.js
 │   │   └── audio.js
+│   ├── config/          # Texte und Konstanten (Landingpage, Navigation, Meta)
+│   ├── utils/           # Seitenrouten, Spektrum-Berechnung, SEO
 │   ├── App.vue          # Haupt-App-Komponente
 │   └── main.js          # App-Einstiegspunkt
 ├── index.html
@@ -73,8 +75,8 @@ audio-equalizer-vue/
 
 Die Business-Logik ist in wiederverwendbare Composables ausgelagert:
 
-- `useAudioEqualizer`: Audio-Verarbeitung, EQ-Kontrolle, Dynamikkompression
-- `useVisualizer`: Canvas-basierte Audio-Visualisierung
+- `useAudioEqualizer`: Audio-Verarbeitung (Web Audio), EQ-Filter, Lautstärke
+- `useVisualizer`: Canvas-basiertes Live-Spektrum
 
 ### Stores (Pinia)
 
@@ -83,6 +85,7 @@ Globaler State-Management:
 - `theme`: Dark/Light Theme-Verwaltung
 - `i18n`: Internationalisierung und Übersetzungen
 - `audio`: Audio-Dateien, Playlist, Playback-State
+- `presets`: Vorlagen und eigene Presets (localStorage `eq-custom-presets`)
 
 ### Komponenten
 
@@ -92,31 +95,24 @@ Modulare, wiederverwendbare Vue-Komponenten für jeden UI-Bereich.
 
 ### 15-Band Equalizer
 
-Frequenzbänder:
-- 25 Hz, 41 Hz, 65 Hz, 103 Hz, 164 Hz
-- 230 Hz, 413 Hz, 657 Hz
-- 1.0 kHz, 1.6 kHz, 2.7 kHz, 4.2 kHz
-- 6.6 kHz, 10.5 kHz, 16.7 kHz
+Frequenzbänder (Hz):
+- 32 (Low-Shelf), 64, 125, 250, 500
+- 1000, 2000, 3000, 4000, 6000
+- 8000, 10000, 12000, 14000, 16000 (High-Shelf)
 
-Jedes Band: ±40 dB Anpassung
+Jedes Band: −40 bis +40 dB in 1-dB-Schritten (Glockenfilter Q = 1). Es gibt keinen Kompressor
+oder Limiter; starke Anhebungen können übersteuern.
 
-### Dynamische Verarbeitung
-
-- Automatische Pegelanpassung (Dynamic Level Controller)
-- Kompressor für konsistente Lautstärke
-- Limiter für Übersteuerungsschutz
-- RMS-basierte Normalisierung
+Signalweg: Audio-Element → 15 Filter → Analyser (Spektrum) → Lautstärke → Ausgang.
 
 ### Visualisierung
 
-Modi:
-- **Spectrum**: Frequenzspektrum mit Mirror-Mode
-- **Waveform**: Zeitbasierte Wellenform
-- **Circular**: Kreisförmige Visualisierung
-- **3D Bars**: 3D-Balken-Effekt
+Ein Live-Spektrum: logarithmische Achse 32 Hz bis 16 kHz, Balken mit Spitzenmarken,
+Farben je nach hellem oder dunklem Modus. Es zeigt den Klang nach dem Equalizer.
 
-Farbschemata:
-- Rainbow, Fire, Ocean, Neon, Monochrome, Vintage
+### Datenschutz
+
+Dateien werden per Objekt-URL im Browser abgespielt, nichts wird hochgeladen. Es gibt keinen Export.
 
 ## 🌐 Browser-Unterstützung
 

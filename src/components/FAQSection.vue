@@ -45,25 +45,25 @@
           icon: 'fas fa-file-audio',
           question: 'Welche Audioformate werden unterstützt?',
           answer:
-            'Der Audio-Equalizer unterstützt alle gängigen Audioformate, die von modernen Webbrowsern unterstützt werden, einschließlich MP3, WAV, FLAC, OGG, M4A und AAC. Die Anwendung nutzt die HTML5-Audio-API für optimale Kompatibilität.',
+            'Der Audio-Equalizer spielt alle Audioformate ab, die Ihr Browser selbst abspielen kann. MP3, WAV und AAC/M4A funktionieren in aktuellen Browsern in der Regel; ob FLAC, OGG oder Opus gehen, hängt vom Browser und Gerät ab. Spielt eine Datei nicht ab, wandeln Sie sie zum Beispiel mit dem Audiokonverter in MP3 um.',
         },
         {
           icon: 'fas fa-sliders-h',
           question: 'Wie funktioniert der 15-Band-Equalizer?',
           answer:
-            'Der Equalizer arbeitet mit 15 präzisen Frequenzbändern von 25 Hz bis 16,7 kHz. Jeder Regler kann um ±40 dB angepasst werden. Die Einstellungen werden in Echtzeit auf das Audio angewendet, ohne Latenz oder Qualitätsverlust.',
+            'Der Equalizer arbeitet mit 15 Frequenzbändern von 32 Hz bis 16 kHz (32, 64, 125, 250 und 500 Hz sowie 1, 2, 3, 4, 6, 8, 10, 12, 14 und 16 kHz). Jeder Regler kann um ±40 dB in Schritten von 1 dB angepasst werden. Die Einstellungen wirken in Echtzeit ohne spürbare Verzögerung. Starke Anhebungen können übersteuern; halten Sie sie eher moderat.',
         },
         {
           icon: 'fas fa-chart-line',
           question: 'Was zeigt der Audio-Visualisierer an?',
           answer:
-            'Der Visualisierer zeigt Frequenzspektrum-Balken in Echtzeit an, gespiegelt für einen symmetrischen Effekt. Zusätzlich werden RMS-Pegel (grün-blauer Balken) und Peak-Werte (rote Linie) angezeigt, um die Audiodynamik zu visualisieren.',
+            'Der Visualisierer zeigt das Frequenzspektrum der laufenden Musik in Echtzeit als Balken von 32 Hz bis 16 kHz. Kleine Striche über den Balken markieren die jüngsten Spitzen. Angezeigt wird der Klang nach dem Equalizer, die Lautstärke der Player-Leiste beeinflusst die Anzeige nicht.',
         },
         {
           icon: 'fas fa-list',
           question: 'Kann ich mehrere Dateien gleichzeitig laden?',
           answer:
-            'Ja, Sie können mehrere Audiodateien gleichzeitig auswählen. Diese werden automatisch zur Wiedergabeliste hinzugefügt und können in der Seitenleiste verwaltet werden. Die Wiedergabe erfolgt nacheinander oder im Zufallsmodus.',
+            'Ja, Sie können mehrere Audiodateien gleichzeitig auswählen. Sie werden zur Wiedergabeliste hinzugefügt und dort verwaltet. Die Wiedergabe erfolgt nacheinander oder im Zufallsmodus.',
         },
         {
           icon: 'fas fa-mobile-alt',
@@ -84,25 +84,25 @@
           icon: 'fas fa-file-audio',
           question: 'Which audio formats are supported?',
           answer:
-            'The Audio Equalizer supports all common audio formats supported by modern web browsers, including MP3, WAV, FLAC, OGG, M4A, and AAC. The application uses the HTML5 Audio API for optimal compatibility.',
+            'The Audio Equalizer plays every audio format your browser can play itself. MP3, WAV and AAC/M4A usually work in current browsers; whether FLAC, OGG or Opus work depends on the browser and device. If a file does not play, convert it to MP3, for example with the Audio Converter.',
         },
         {
           icon: 'fas fa-sliders-h',
           question: 'How does the 15-band equalizer work?',
           answer:
-            'The equalizer works with 15 precise frequency bands from 25 Hz to 16.7 kHz. Each control can be adjusted by ±40 dB. Settings are applied to audio in real-time without latency or quality loss.',
+            'The equalizer works with 15 frequency bands from 32 Hz to 16 kHz (32, 64, 125, 250 and 500 Hz and 1, 2, 3, 4, 6, 8, 10, 12, 14 and 16 kHz). Each slider can be adjusted by ±40 dB in 1 dB steps. Settings apply in real time without noticeable delay. Strong boosts can overload the sound; keep them moderate.',
         },
         {
           icon: 'fas fa-chart-line',
           question: 'What does the Audio Visualizer display?',
           answer:
-            'The visualizer displays frequency spectrum bars in real-time, mirrored for a symmetrical effect. Additionally, RMS levels (green-blue bar) and peak values (red line) are shown to visualize audio dynamics.',
+            'The visualizer shows the frequency spectrum of the playing music in real time as bars from 32 Hz to 16 kHz. Small marks above the bars show the most recent peaks. It shows the sound after the equalizer; the player bar volume does not affect the display.',
         },
         {
           icon: 'fas fa-list',
           question: 'Can I load multiple files simultaneously?',
           answer:
-            'Yes, you can select multiple audio files at once. They are automatically added to the playlist and can be managed in the sidebar. Playback occurs sequentially or in shuffle mode.',
+            'Yes, you can select multiple audio files at once. They are added to the playlist and managed there. Playback occurs sequentially or in shuffle mode.',
         },
         {
           icon: 'fas fa-mobile-alt',

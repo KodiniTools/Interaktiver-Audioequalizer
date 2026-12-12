@@ -41,7 +41,7 @@
           </div>
         </a>
 
-        <a href="https://kodinitools.com/ultimativermusikplayer/" class="tool-card">
+        <a href="https://kodinitools.com/ultimativer-musikplayer/" class="tool-card">
           <div class="tool-icon">
             <i class="fas fa-compact-disc"></i>
           </div>

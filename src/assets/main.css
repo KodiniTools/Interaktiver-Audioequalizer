@@ -729,6 +729,13 @@ input[type='range']:hover::-moz-range-thumb {
   white-space: nowrap;
 }
 
+/* Meldung, wenn der Browser den aktuellen Titel nicht abspielen kann */
+.track-error {
+  color: var(--error);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
 .progress-bar-container {
   position: relative;
   height: 6px;
