@@ -1,0 +1,93 @@
+/*
+ * Etappe 7: alle Knöpfe hellgold (Konsolen-Knopf der Website).
+ * Dunkel: dunkle Schrift #2a1a04. Hell: weisse Schrift mit geschlossener dunkler
+ * Kontur #4a2f0a (1px in 8 Richtungen, ohne Weichzeichnung), wie im Designsystem.
+ * Kontraste (WCAG 2.2 AA) prüft tests/goldButtons.test.js:
+ *  - Schrift bzw. Kontur zur hellsten und dunkelsten Goldstufe >= 4.5:1
+ *  - Knopfrand zum Seiten-/Konsolenhintergrund >= 3:1
+ * !important nur für Fläche, Rand, Schrift und Kontur: die Knöpfe sind in den
+ * Etappen 1–6 mit bis zu sechs Klassen gestylt, die hier gezielt ersetzt werden.
+ * Navigationsreiter (Übersicht/Equalizer/FAQ), das Preset-Auswahlfeld und die
+ * kleinen Löschkreuze in der Wiedergabeliste sind keine Knöpfe in diesem Sinn.
+ */
+.kodini-equalizer {
+  --btn-gold: linear-gradient(180deg, #f7dca0 0%, #e8c07a 50%, #d9a856 100%);
+  --btn-gold-hover: linear-gradient(180deg, #fbe5b4 0%, #eec98a 50%, #e2b465 100%);
+  --btn-gold-border: #b07a2c;
+  --btn-gold-ink: #2a1a04;
+  --btn-gold-text: var(--btn-gold-ink);
+  --btn-gold-outline: none;
+  --btn-gold-icon: none;
+  --btn-gold-pressed: inset 0 0 0 2px #2a1a04;
+}
+
+.kodini-equalizer[data-theme='light'] {
+  --btn-gold-border: #7a5218;
+  --btn-gold-text: #ffffff;
+  --btn-gold-outline:
+    1px 0 0 #4a2f0a, -1px 0 0 #4a2f0a, 0 1px 0 #4a2f0a, 0 -1px 0 #4a2f0a, 1px 1px 0 #4a2f0a,
+    -1px -1px 0 #4a2f0a, 1px -1px 0 #4a2f0a, -1px 1px 0 #4a2f0a;
+  --btn-gold-pressed: inset 0 0 0 2px #4a2f0a;
+}
+
+.kodini-equalizer
+  :is(
+    .eq-landing-cta,
+    .cta-button,
+    .eq-local-theme,
+    .equalizer-section .reset-btn,
+    .player-bar .control-btn,
+    .player-bar .volume-icon-btn,
+    .player-bar .file-upload-label
+  ) {
+  border: 1px solid var(--btn-gold-border) !important;
+  background: var(--btn-gold) !important;
+  color: var(--btn-gold-text) !important;
+  text-shadow: var(--btn-gold-outline) !important;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Icons (Font-Awesome-Glyphen) bekommen dieselbe Kontur über text-shadow. */
+.kodini-equalizer
+  :is(
+    .eq-landing-cta,
+    .cta-button,
+    .eq-local-theme,
+    .equalizer-section .reset-btn,
+    .player-bar .control-btn,
+    .player-bar .volume-icon-btn,
+    .player-bar .file-upload-label
+  )
+  i {
+  color: inherit !important;
+  text-shadow: inherit !important;
+}
+
+.kodini-equalizer
+  :is(
+    .eq-landing-cta,
+    .cta-button,
+    .eq-local-theme,
+    .equalizer-section .reset-btn,
+    .player-bar .control-btn,
+    .player-bar .volume-icon-btn,
+    .player-bar .file-upload-label
+  ):is(:hover, :focus-visible):not(:disabled) {
+  border-color: var(--btn-gold-border) !important;
+  background: var(--btn-gold-hover) !important;
+  color: var(--btn-gold-text) !important;
+}
+
+/* Eingeschaltete Schalter (Zufall, Wiederholen, Stumm, Dunkelmodus): dunkler Innenring. */
+.kodini-equalizer
+  :is(
+    .player-bar .control-btn.active,
+    .player-bar .volume-icon-btn.muted,
+    .eq-local-theme[aria-pressed='true']
+  ) {
+  box-shadow: var(--btn-gold-pressed) !important;
+}
+
+.kodini-equalizer .file-upload input:focus-visible + .file-upload-label {
+  background: var(--btn-gold-hover) !important;
+}
