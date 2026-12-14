@@ -43,8 +43,7 @@ html
     .global-nav-link,
     .global-nav-dropdown-toggle,
     .global-nav-dropdown-item,
-    .global-nav-theme-toggle,
-    .global-nav-lang-btn
+    .global-nav-theme-toggle
   ) {
   color: var(--eq-nav-text) !important;
 }
@@ -55,10 +54,7 @@ html body.audio-equalizer-page .global-nav .global-nav-dropdown-menu {
   box-shadow: var(--dropdown-shadow) !important;
 }
 
-html body.audio-equalizer-page .global-nav .global-nav-lang-btn.active {
-  background: var(--button-grad) !important;
-  color: #fff !important;
-}
+/* Sprachumschalter (.global-nav-lang-*): nur zentral im Home-Partial gestylt (Hellgold). */
 
 html body.audio-equalizer-page .global-nav :is(a, button):focus-visible,
 .eq-page-link:focus-visible {
