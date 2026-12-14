@@ -76,10 +76,8 @@ test('Button-Verlauf: auch die Stage-Styles füllen Buttons mit --button-grad', 
     /background: var\(--button-grad\)/
   )
   const header = read('kodini-header-stage2.css')
-  assert.match(
-    ruleOf(header, '.global-nav .global-nav-lang-btn.active'),
-    /background: var\(--button-grad\) !important/
-  )
+  // Sprachumschalter: nur zentral im Home-Partial (tests/navLangSwitcher.test.js)
+  assert.doesNotMatch(header, /\.global-nav-lang-btn/)
   assert.match(
     ruleOf(header, ".eq-local-theme[aria-pressed='true']"),
     /background: var\(--button-grad\)/
