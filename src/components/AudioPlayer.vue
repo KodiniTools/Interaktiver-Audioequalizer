@@ -69,6 +69,7 @@
         <button
           class="control-btn"
           :class="{ active: audioStore.isShuffle }"
+          :aria-pressed="audioStore.isShuffle"
           :title="t('controls.shuffle')"
           aria-label="Shuffle playlist"
           :disabled="!audioStore.hasFiles"
@@ -80,6 +81,7 @@
         <button
           class="control-btn"
           :class="{ active: audioStore.isLoop }"
+          :aria-pressed="audioStore.isLoop"
           :title="t('controls.loop')"
           :aria-label="t('controls.loop')"
           :disabled="!audioStore.hasFiles"
