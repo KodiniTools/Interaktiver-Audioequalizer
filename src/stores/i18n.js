@@ -26,9 +26,9 @@ const translations = {
     },
     errors: {
       unplayable:
-        'Diese Datei kann Ihr Browser nicht abspielen. Wandeln Sie sie zum Beispiel mit dem Audiokonverter in MP3 um.',
-      init: 'Fehler beim Initialisieren des Audio-Systems. Bitte versuchen Sie es erneut.',
-      connect: 'Fehler beim Verbinden des Audio-Elements. Bitte laden Sie die Seite neu.',
+        'Diese Datei kann dein Browser nicht abspielen. Wandle sie zum Beispiel mit dem Audiokonverter in MP3 um.',
+      init: 'Fehler beim Initialisieren des Audio-Systems. Bitte versuche es erneut.',
+      connect: 'Fehler beim Verbinden des Audio-Elements. Bitte lade die Seite neu.',
     },
     visualizer: {
       title: 'Audio-Visualisierer',
@@ -53,9 +53,15 @@ const translations = {
       tracks: 'Titel',
     },
     tools: {
-      title: 'Weitere Audiotools entdecken',
-      subtitle: 'Professionelle Audiowerkzeuge für alle Ihre Bedürfnisse',
+      title: 'Passende KodiniTools für deinen Workflow',
+      subtitle: 'Werkzeuge, die gut zum Equalizer passen',
       cta: 'Alle Tools entdecken',
+      equalizer19: {
+        title: '19-Band-Equalizer',
+        desc: 'Mit Kompressor und Aufnahme des bearbeiteten Klangs als WAV oder WebM',
+        feature1: 'Kompressor',
+        feature2: 'WAV/WebM-Aufnahme',
+      },
       modernPlayer: {
         title: 'Moderner Musikplayer',
         desc: 'Eleganter Audioplayer mit erweiterten Funktionen und modernem Design',
@@ -64,9 +70,9 @@ const translations = {
       },
       playlistGen: {
         title: 'Playlist-Generator',
-        desc: 'Intelligenter Generator für personalisierte Musik-Playlists',
-        feature1: 'Automatische Erstellung',
-        feature2: 'Genre-Filter',
+        desc: 'Erstelle aus deinen lokalen Audiodateien oder ZIP-Archiven strukturierte M3U-, XSPF- oder JSON-Wiedergabelisten.',
+        feature1: 'M3U, XSPF, JSON',
+        feature2: 'ZIP-Archive',
       },
       ultimatePlayer: {
         title: 'Ultimativer Musikplayer',
@@ -76,7 +82,7 @@ const translations = {
       },
       converter: {
         title: 'Audiokonverter',
-        desc: 'Konvertieren Sie Audiodateien zwischen verschiedenen Formaten',
+        desc: 'Konvertiere Audiodateien zwischen verschiedenen Formaten',
         feature1: 'Multi-Format',
         feature2: 'Stapelverarbeitung',
       },
@@ -95,7 +101,7 @@ const translations = {
     },
     faq: {
       title: 'Häufig gestellte Fragen (FAQ)',
-      subtitle: 'Alles, was Sie über den Audio-Equalizer wissen müssen',
+      subtitle: 'Alles, was du über den Audio-Equalizer wissen musst',
     },
   },
   en: {
@@ -145,9 +151,15 @@ const translations = {
       tracks: 'Tracks',
     },
     tools: {
-      title: 'Discover More Audio Tools',
-      subtitle: 'Professional audio tools for all your needs',
+      title: 'Matching KodiniTools for your workflow',
+      subtitle: 'Tools that work well alongside the equalizer',
       cta: 'Discover All Tools',
+      equalizer19: {
+        title: '19-Band Equalizer',
+        desc: 'With a compressor and recording of the processed sound as WAV or WebM',
+        feature1: 'Compressor',
+        feature2: 'WAV/WebM recording',
+      },
       modernPlayer: {
         title: 'Modern Music Player',
         desc: 'Elegant audio player with advanced features and modern design',
@@ -156,9 +168,9 @@ const translations = {
       },
       playlistGen: {
         title: 'Playlist Generator',
-        desc: 'Intelligent generator for personalized music playlists',
-        feature1: 'Auto-Creation',
-        feature2: 'Genre Filter',
+        desc: 'Create structured M3U, XSPF or JSON playlists from your local audio files or ZIP archives.',
+        feature1: 'M3U, XSPF, JSON',
+        feature2: 'ZIP archives',
       },
       ultimatePlayer: {
         title: 'Ultimate Music Player',

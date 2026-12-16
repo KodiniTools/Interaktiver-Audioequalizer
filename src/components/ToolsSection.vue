@@ -7,10 +7,21 @@
       </div>
 
       <div class="tools-grid">
-        <a href="https://kodinitools.com/modernermusikplayer/" class="tool-card">
-          <div class="tool-icon">
-            <i class="fas fa-play-circle"></i>
+        <a :href="EQUALIZER_19_URL" class="tool-card">
+          <div class="tool-content">
+            <h3>{{ t('tools.equalizer19.title') }}</h3>
+            <p>{{ t('tools.equalizer19.desc') }}</p>
+            <div class="tool-features">
+              <span class="feature-tag">{{ t('tools.equalizer19.feature1') }}</span>
+              <span class="feature-tag">{{ t('tools.equalizer19.feature2') }}</span>
+            </div>
           </div>
+          <div class="tool-arrow">
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </div>
+        </a>
+
+        <a href="https://kodinitools.com/modernermusikplayer/" class="tool-card">
           <div class="tool-content">
             <h3>{{ t('tools.modernPlayer.title') }}</h3>
             <p>{{ t('tools.modernPlayer.desc') }}</p>
@@ -20,14 +31,11 @@
             </div>
           </div>
           <div class="tool-arrow">
-            <i class="fas fa-arrow-right"></i>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </div>
         </a>
 
         <a href="https://kodinitools.com/playlist_generator/" class="tool-card">
-          <div class="tool-icon">
-            <i class="fas fa-list-ul"></i>
-          </div>
           <div class="tool-content">
             <h3>{{ t('tools.playlistGen.title') }}</h3>
             <p>{{ t('tools.playlistGen.desc') }}</p>
@@ -37,14 +45,11 @@
             </div>
           </div>
           <div class="tool-arrow">
-            <i class="fas fa-arrow-right"></i>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </div>
         </a>
 
         <a href="https://kodinitools.com/ultimativer-musikplayer/" class="tool-card">
-          <div class="tool-icon">
-            <i class="fas fa-compact-disc"></i>
-          </div>
           <div class="tool-content">
             <h3>{{ t('tools.ultimatePlayer.title') }}</h3>
             <p>{{ t('tools.ultimatePlayer.desc') }}</p>
@@ -54,14 +59,11 @@
             </div>
           </div>
           <div class="tool-arrow">
-            <i class="fas fa-arrow-right"></i>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </div>
         </a>
 
         <a href="https://kodinitools.com/audiokonverter/" class="tool-card">
-          <div class="tool-icon">
-            <i class="fas fa-exchange-alt"></i>
-          </div>
           <div class="tool-content">
             <h3>{{ t('tools.converter.title') }}</h3>
             <p>{{ t('tools.converter.desc') }}</p>
@@ -71,14 +73,11 @@
             </div>
           </div>
           <div class="tool-arrow">
-            <i class="fas fa-arrow-right"></i>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </div>
         </a>
 
         <a href="https://kodinitools.com/visualizer/" class="tool-card">
-          <div class="tool-icon">
-            <i class="fas fa-wave-square"></i>
-          </div>
           <div class="tool-content">
             <h3>{{ t('tools.audioVisualizer.title') }}</h3>
             <p>{{ t('tools.audioVisualizer.desc') }}</p>
@@ -88,14 +87,11 @@
             </div>
           </div>
           <div class="tool-arrow">
-            <i class="fas fa-arrow-right"></i>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </div>
         </a>
 
         <a href="https://kodinitools.com/audio-cutter/" class="tool-card">
-          <div class="tool-icon">
-            <i class="fas fa-scissors"></i>
-          </div>
           <div class="tool-content">
             <h3>{{ t('tools.audioCutter.title') }}</h3>
             <p>{{ t('tools.audioCutter.desc') }}</p>
@@ -105,7 +101,7 @@
             </div>
           </div>
           <div class="tool-arrow">
-            <i class="fas fa-arrow-right"></i>
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
           </div>
         </a>
       </div>
@@ -122,6 +118,7 @@
 
 <script setup>
   import { useI18nStore } from '../stores/i18n'
+  import { EQUALIZER_19_URL } from '../config/toolLinks'
 
   const i18nStore = useI18nStore()
   const t = i18nStore.t

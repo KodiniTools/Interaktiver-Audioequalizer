@@ -35,6 +35,18 @@
         </div>
       </div>
     </div>
+
+    <div class="eq-landing-steps" aria-labelledby="eq-steps-title">
+      <div class="eq-landing-wrap">
+        <h2 id="eq-steps-title">{{ copy.stepsTitle }}</h2>
+        <ol class="eq-steps-list">
+          <li v-for="step in copy.steps" :key="step.title">
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.description }}</p>
+          </li>
+        </ol>
+      </div>
+    </div>
   </section>
 </template>
 

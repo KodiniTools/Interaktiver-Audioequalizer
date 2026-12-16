@@ -41,11 +41,11 @@ export const useAudioStore = defineStore('audio', () => {
     }
 
     if (index < currentIndex.value) {
-      // Removed a track before the current one → shift index so the
+      // Removed a track before the current one -> shift index so the
       // currently playing track keeps playing uninterrupted.
       currentIndex.value = currentIndex.value - 1
     } else if (wasCurrent) {
-      // Removed the current track → clamp to the last valid index.
+      // Removed the current track -> clamp to the last valid index.
       // currentTrack now points at a different file, which the player
       // watches to load and (if it was playing) continue playback.
       currentIndex.value = Math.min(currentIndex.value, audioFiles.value.length - 1)

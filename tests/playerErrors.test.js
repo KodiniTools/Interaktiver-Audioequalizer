@@ -12,7 +12,7 @@ test('Nicht abspielbare Datei: sichtbare Meldung in DE/EN', () => {
     player,
     /<span v-if="playError" class="track-error" role="alert">\{\{ t\('errors\.unplayable'\) \}\}<\/span>/
   )
-  assert.match(i18n, /unplayable:\s*'Diese Datei kann Ihr Browser nicht abspielen\./)
+  assert.match(i18n, /unplayable:\s*'Diese Datei kann dein Browser nicht abspielen\./)
   assert.match(i18n, /unplayable:\s*'Your browser cannot play this file\./)
   // Das Leeren der Quelle (src = '') darf keine Meldung auslösen.
   assert.match(

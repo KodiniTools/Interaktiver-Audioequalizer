@@ -8,9 +8,9 @@ export const EQUALIZER_ANCHOR_ID = 'equalizer'
 
 export const LANDING_COPY = {
   de: {
-    kicker: '15 Frequenzbänder für deinen Sound',
+    kicker: '15 Frequenzbänder direkt im Browser',
     description:
-      'Stimme Bässe, Mitten und Höhen auf deine Musik ab. Mit Presets, Live-Spektrum und Playlist direkt im Browser.',
+      'Stimme Bässe, Mitten und Höhen von 32 Hz bis 16 kHz auf deine Musik ab. Mit eigenen Presets, Live-Spektrum-Anzeige und integrierter Playlist. Kostenlos, ohne Anmeldung und lokal auf deinem Gerät.',
     cta: 'Equalizer ausprobieren',
     imageAlt: 'Blau-cyanfarbenes Frequenzspektrum über 15 goldenen Reglergriffen',
     featuresTitle: 'Funktionen',
@@ -30,11 +30,29 @@ export const LANDING_COPY = {
           'Öffne lokale Audiodateien und wechsle zwischen deinen Titeln direkt im Browser.',
       },
     ],
+    stepsTitle: 'In drei Schritten zum abgestimmten Klang',
+    steps: [
+      {
+        title: 'Audiodateien laden',
+        description:
+          'Wähle über das Ordnersymbol im Player eine oder mehrere Musikdateien auf deinem Gerät aus.',
+      },
+      {
+        title: 'Frequenzen anpassen',
+        description:
+          'Regle die 15 Bänder zwischen 32 Hz und 16 kHz in 1-dB-Schritten, wähle ein Preset oder speichere deine eigene Einstellung.',
+      },
+      {
+        title: 'Klang und Spektrum prüfen',
+        description:
+          'Verfolge die Frequenzverteilung in Echtzeit im Live-Spektrum und wechsle flexibel zwischen deinen geladenen Titeln.',
+      },
+    ],
   },
   en: {
-    kicker: '15 frequency bands to shape your sound',
+    kicker: '15 frequency bands right in your browser',
     description:
-      'Fine-tune the bass, mids and treble in your music with presets, a live spectrum and a playlist right in your browser.',
+      'Fine-tune the bass, mids and treble of your music from 32 Hz to 16 kHz. With your own presets, a live spectrum display and a built-in playlist. Free, no sign-up, and local on your device.',
     cta: 'Try the equalizer',
     imageAlt: 'Blue and cyan frequency spectrum above 15 gold slider handles',
     featuresTitle: 'Features',
@@ -51,6 +69,24 @@ export const LANDING_COPY = {
       {
         title: 'Player and playlist',
         description: 'Open local audio files and switch between tracks right in your browser.',
+      },
+    ],
+    stepsTitle: 'Your sound in three steps',
+    steps: [
+      {
+        title: 'Load audio files',
+        description:
+          'Use the folder button in the player to choose one or more music files on your device.',
+      },
+      {
+        title: 'Adjust the frequencies',
+        description:
+          'Set the 15 bands between 32 Hz and 16 kHz in 1 dB steps, choose a preset or save your own setting.',
+      },
+      {
+        title: 'Check sound and spectrum',
+        description:
+          'Follow the frequency distribution in real time in the live spectrum and switch freely between your loaded tracks.',
       },
     ],
   },

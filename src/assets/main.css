@@ -1311,6 +1311,13 @@ input[type='range']:hover::-moz-range-thumb {
 }
 
 .faq-question {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   padding: 14px 16px;
   cursor: pointer;
   display: flex;
@@ -1322,12 +1329,6 @@ input[type='range']:hover::-moz-range-thumb {
 
 .faq-question:hover {
   background: var(--hover-bg);
-}
-
-.faq-question i:first-child {
-  color: var(--accent-primary);
-  font-size: 16px;
-  min-width: 20px;
 }
 
 .faq-question span {
@@ -1359,6 +1360,12 @@ input[type='range']:hover::-moz-range-thumb {
 .faq-item.active .faq-answer {
   max-height: 300px;
   padding: 0 16px 16px 16px;
+}
+
+.faq-answer a {
+  color: var(--landing-title-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .faq-answer p {

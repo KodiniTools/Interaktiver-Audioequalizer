@@ -66,7 +66,7 @@ function preloadImagesrcset() {
 }
 
 export default defineConfig({
-  base: '/audioequalizer/', // ⚠️ CRITICAL: For subdirectory deployment
+  base: '/audioequalizer/', // CRITICAL: For subdirectory deployment
   plugins: [vue(), preloadImagesrcset(), localizedIndexHtml()],
   resolve: {
     alias: {
