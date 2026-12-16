@@ -142,7 +142,7 @@ function timestamp() {
   return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`
 }
 
-/** Quelle mit abschließendem "/" → rsync kopiert den Inhalt, nicht den Ordner. */
+/** Quelle mit abschließendem "/" -> rsync kopiert den Inhalt, nicht den Ordner. */
 const dirArg = (dir) => (dir.endsWith('/') ? dir : `${dir}/`)
 
 function setPermissions() {
@@ -358,7 +358,7 @@ async function main() {
         deployStarted = true
         deployFiles(info)
         await healthcheck()
-        ok(`Deploy abgeschlossen: ${CONFIG.branch} @ ${info.commit} → ${CONFIG.healthUrl}`)
+        ok(`Deploy abgeschlossen: ${CONFIG.branch} @ ${info.commit} -> ${CONFIG.healthUrl}`)
         break
       }
       case 'build': {

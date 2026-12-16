@@ -8,8 +8,8 @@
     <main>
       <template v-if="!workspace">
         <LandingPage />
-        <ToolsSection />
         <FAQSection id="faq" />
+        <ToolsSection />
       </template>
 
       <section

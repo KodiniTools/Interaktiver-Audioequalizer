@@ -69,7 +69,7 @@ export const usePresetsStore = defineStore('presets', () => {
       const parsed = raw ? JSON.parse(raw) : []
       return Array.isArray(parsed) ? parsed : []
     } catch (error) {
-      console.warn('⚠️ Could not read custom presets from localStorage:', error)
+      console.warn('Could not read custom presets from localStorage:', error)
       return []
     }
   }
@@ -78,7 +78,7 @@ export const usePresetsStore = defineStore('presets', () => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(customPresets.value))
     } catch (error) {
-      console.warn('⚠️ Could not persist custom presets:', error)
+      console.warn('Could not persist custom presets:', error)
     }
   }
 

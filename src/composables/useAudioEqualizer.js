@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 
-// ✅ SINGLETON STATE - Shared across ALL components
+// SINGLETON STATE - Shared across ALL components
 // This is the CRITICAL FIX: State is now outside the function
 // so AudioPlayer and AudioVisualizer share the SAME instances
 const audioContext = ref(null)
@@ -30,7 +30,7 @@ const frequencies = [
   16000, // Air (High-Shelf)
 ]
 
-// ✅ SINGLETON: Current EQ gain per band (source of truth for UI + presets).
+// SINGLETON: Current EQ gain per band (source of truth for UI + presets).
 // Kept outside the audio pipeline so values set before an AudioContext exists
 // are re-applied once the filters are created (see connectAudioElement).
 const currentGains = ref(new Array(frequencies.length).fill(0))
@@ -43,12 +43,12 @@ export function useAudioEqualizer() {
    */
   const initAudioContext = () => {
     if (audioContext.value) {
-      console.log('ℹ️ AudioContext already initialized')
+      console.log('AudioContext already initialized')
       return true
     }
 
     try {
-      console.log('🎛️ Creating AudioContext...')
+      console.log('Creating AudioContext...')
       const AudioContextClass = window.AudioContext || window.webkitAudioContext
 
       if (!AudioContextClass) {
@@ -56,14 +56,14 @@ export function useAudioEqualizer() {
       }
 
       audioContext.value = new AudioContextClass()
-      console.log('✅ AudioContext created')
-      console.log('🔊 State:', audioContext.value.state)
-      console.log('🔊 Sample Rate:', audioContext.value.sampleRate, 'Hz')
+      console.log('AudioContext created')
+      console.log('State:', audioContext.value.state)
+      console.log('Sample Rate:', audioContext.value.sampleRate, 'Hz')
 
       // Resume context if suspended
       if (audioContext.value.state === 'suspended') {
         audioContext.value.resume().then(() => {
-          console.log('✅ AudioContext resumed')
+          console.log('AudioContext resumed')
         })
       }
 
@@ -71,13 +71,13 @@ export function useAudioEqualizer() {
       analyser.value = audioContext.value.createAnalyser()
       analyser.value.fftSize = 2048
       analyser.value.smoothingTimeConstant = 0.8
-      console.log('✅ AnalyserNode created')
-      console.log('📊 FFT Size:', analyser.value.fftSize)
-      console.log('📊 Frequency Bins:', analyser.value.frequencyBinCount)
+      console.log('AnalyserNode created')
+      console.log('FFT Size:', analyser.value.fftSize)
+      console.log('Frequency Bins:', analyser.value.frequencyBinCount)
 
       // Create gain node (master volume)
       gainNode.value = audioContext.value.createGain()
-      console.log('✅ GainNode created')
+      console.log('GainNode created')
 
       // Create filters for each frequency band
       filters.value = frequencies.map((freq, index) => {
@@ -99,17 +99,17 @@ export function useAudioEqualizer() {
         return filter
       })
 
-      console.log('✅ 15-band professional EQ created')
+      console.log('15-band professional EQ created')
 
       // Make globally accessible for debugging
       window._audioContext = audioContext.value
       window._analyser = analyser.value
-      console.log('💡 Debug: AudioContext at window._audioContext')
-      console.log('💡 Debug: Analyser at window._analyser')
+      console.log('Debug: AudioContext at window._audioContext')
+      console.log('Debug: Analyser at window._analyser')
 
       return true
     } catch (error) {
-      console.error('❌ Failed to initialize AudioContext:', error)
+      console.error('Failed to initialize AudioContext:', error)
       return false
     }
   }
@@ -120,31 +120,31 @@ export function useAudioEqualizer() {
    */
   const connectAudioElement = (audioElement) => {
     if (!audioContext.value) {
-      console.error('❌ AudioContext not initialized! Call initAudioContext() first')
+      console.error('AudioContext not initialized! Call initAudioContext() first')
       return false
     }
 
     if (!audioElement) {
-      console.error('❌ Audio element is null')
+      console.error('Audio element is null')
       return false
     }
 
     if (isInitialized.value) {
-      console.log('ℹ️ Audio element already connected')
+      console.log('Audio element already connected')
       return true
     }
 
     try {
-      console.log('🔗 Connecting audio element to Professional Audio Pipeline...')
+      console.log('Connecting audio element to Professional Audio Pipeline...')
 
       // Create source from audio element
       sourceNode.value = audioContext.value.createMediaElementSource(audioElement)
-      console.log('✅ MediaElementSource created')
+      console.log('MediaElementSource created')
 
       currentAudioElement.value = audioElement
 
       // Connect audio graph
-      console.log('🔗 Connecting Professional 15-Band EQ Chain...')
+      console.log('Connecting Professional 15-Band EQ Chain...')
 
       let previousNode = sourceNode.value
 
@@ -153,19 +153,19 @@ export function useAudioEqualizer() {
         previousNode.connect(filter)
         previousNode = filter
       })
-      console.log('✅ All 15 professional filters connected')
+      console.log('All 15 professional filters connected')
 
       // Connect to analyser
       previousNode.connect(analyser.value)
-      console.log('✅ Connected to High-Resolution Analyser')
+      console.log('Connected to High-Resolution Analyser')
 
       // Connect to gain
       analyser.value.connect(gainNode.value)
-      console.log('✅ Connected to Master Gain')
+      console.log('Connected to Master Gain')
 
       // Connect to destination
       gainNode.value.connect(audioContext.value.destination)
-      console.log('✅ Connected to Audio Output')
+      console.log('Connected to Audio Output')
 
       // Re-apply any EQ gains (e.g. from a preset) chosen before the pipeline existed
       filters.value.forEach((filter, index) => {
@@ -173,7 +173,7 @@ export function useAudioEqualizer() {
       })
 
       console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
-      console.log('✅ Professional Audio Pipeline Complete')
+      console.log('Professional Audio Pipeline Complete')
       console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
 
       isInitialized.value = true
@@ -185,9 +185,9 @@ export function useAudioEqualizer() {
 
       return true
     } catch (error) {
-      console.error('❌ Failed to connect audio element:', error)
+      console.error('Failed to connect audio element:', error)
       if (error.name === 'InvalidStateError') {
-        console.error('💡 Audio element may already be connected to another context')
+        console.error('Audio element may already be connected to another context')
       }
       return false
     }
@@ -197,7 +197,7 @@ export function useAudioEqualizer() {
    * BACKWARD COMPATIBILITY: Old loadAudioFile function
    */
   const loadAudioFile = (audioElement) => {
-    console.warn('⚠️ loadAudioFile() is deprecated. Use connectAudioElement() instead.')
+    console.warn('loadAudioFile() is deprecated. Use connectAudioElement() instead.')
 
     // If not initialized yet, do the connection
     if (!isInitialized.value) {
@@ -225,10 +225,10 @@ export function useAudioEqualizer() {
     const avgValue = dataArray.reduce((a, b) => a + b, 0) / bufferLength
 
     if (maxValue > 0) {
-      console.log('📊 Analyser receiving data: ✅ YES')
-      console.log('📊 Average signal level:', avgValue.toFixed(2))
+      console.log('Analyser receiving data: YES')
+      console.log('Average signal level:', avgValue.toFixed(2))
     } else {
-      console.log('📊 Analyser receiving data: ⚠️ NO (audio might not be playing)')
+      console.log('Analyser receiving data: NO (audio might not be playing)')
     }
   }
 
@@ -237,24 +237,24 @@ export function useAudioEqualizer() {
    */
   const play = async () => {
     if (!currentAudioElement.value) {
-      console.error('❌ No audio element connected')
+      console.error('No audio element connected')
       return false
     }
 
     try {
-      console.log('▶️ Playing audio...')
+      console.log('Playing audio...')
 
       // Resume context if suspended
       if (audioContext.value && audioContext.value.state === 'suspended') {
         await audioContext.value.resume()
-        console.log('✅ AudioContext resumed')
+        console.log('AudioContext resumed')
       }
 
       await currentAudioElement.value.play()
 
-      console.log('✅ Audio playing')
-      console.log('📊 AudioContext state:', audioContext.value.state)
-      console.log('📊 Sample Rate:', audioContext.value.sampleRate, 'Hz')
+      console.log('Audio playing')
+      console.log('AudioContext state:', audioContext.value.state)
+      console.log('Sample Rate:', audioContext.value.sampleRate, 'Hz')
 
       // Test analyser
       setTimeout(() => {
@@ -263,7 +263,7 @@ export function useAudioEqualizer() {
 
       return true
     } catch (error) {
-      console.error('❌ Playback error:', error)
+      console.error('Playback error:', error)
       return false
     }
   }
@@ -273,11 +273,11 @@ export function useAudioEqualizer() {
    */
   const pause = () => {
     if (!currentAudioElement.value) {
-      console.error('❌ No audio element connected')
+      console.error('No audio element connected')
       return false
     }
 
-    console.log('⏸️ Pausing audio...')
+    console.log('Pausing audio...')
     currentAudioElement.value.pause()
     return true
   }
@@ -287,11 +287,11 @@ export function useAudioEqualizer() {
    */
   const stop = () => {
     if (!currentAudioElement.value) {
-      console.error('❌ No audio element connected')
+      console.error('No audio element connected')
       return false
     }
 
-    console.log('⏹️ Stopping audio...')
+    console.log('Stopping audio...')
     currentAudioElement.value.pause()
     currentAudioElement.value.currentTime = 0
     return true
@@ -302,14 +302,14 @@ export function useAudioEqualizer() {
    */
   const setVolume = (volume) => {
     if (!gainNode.value) {
-      console.warn('⚠️ GainNode not available')
+      console.warn('GainNode not available')
       return
     }
 
     const normalizedVolume = Math.max(0, Math.min(100, volume)) / 100
     gainNode.value.gain.value = normalizedVolume
 
-    console.log(`🔊 Volume: ${volume}% (gain: ${normalizedVolume.toFixed(3)})`)
+    console.log(`Volume: ${volume}% (gain: ${normalizedVolume.toFixed(3)})`)
   }
 
   /**
@@ -320,7 +320,7 @@ export function useAudioEqualizer() {
    */
   const setEQBand = (bandIndex, gainDB) => {
     if (bandIndex < 0 || bandIndex >= frequencies.length) {
-      console.error('❌ Invalid band index:', bandIndex)
+      console.error('Invalid band index:', bandIndex)
       return 0
     }
 
@@ -343,7 +343,7 @@ export function useAudioEqualizer() {
    */
   const applyPreset = (values) => {
     if (!Array.isArray(values)) {
-      console.warn('⚠️ applyPreset expects an array of gains')
+      console.warn('applyPreset expects an array of gains')
       return
     }
     for (let i = 0; i < frequencies.length; i++) {
@@ -365,7 +365,7 @@ export function useAudioEqualizer() {
         filter.gain.value = 0
       })
     }
-    console.log('🎛️ All EQ bands reset to 0dB')
+    console.log('All EQ bands reset to 0dB')
   }
 
   /**
@@ -403,7 +403,7 @@ export function useAudioEqualizer() {
    * Cleanup
    */
   const cleanup = () => {
-    console.log('🧹 Cleaning up audio equalizer...')
+    console.log('Cleaning up audio equalizer...')
 
     if (sourceNode.value) {
       sourceNode.value.disconnect()
@@ -426,7 +426,7 @@ export function useAudioEqualizer() {
     }
 
     isInitialized.value = false
-    console.log('✅ Cleanup complete')
+    console.log('Cleanup complete')
   }
 
   return {

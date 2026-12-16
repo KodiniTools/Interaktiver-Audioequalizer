@@ -74,7 +74,7 @@ export function computeSpectrumBars(
   const n = Math.max(0, Math.floor(count) || 0)
   if (!data || data.length === 0 || !(sampleRate > 0) || n === 0) return new Array(n).fill(0)
 
-  // frequencyBinCount = fftSize / 2  →  bin width = (sampleRate / 2) / data.length
+  // frequencyBinCount = fftSize / 2  ->  bin width = (sampleRate / 2) / data.length
   const binHz = sampleRate / 2 / data.length
   const ratio = maxHz / minHz
   const bars = new Array(n)

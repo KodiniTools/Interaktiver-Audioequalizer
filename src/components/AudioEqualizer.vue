@@ -141,7 +141,7 @@
   }
 
   /**
-   * Update a single EQ band (manual slider change → no preset selected)
+   * Update a single EQ band (manual slider change -> no preset selected)
    */
   const updateEQ = (index, event) => {
     const gainDB = parseFloat(event.target.value)

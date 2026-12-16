@@ -206,7 +206,7 @@
   // Event Handlers
   const handleMetadataLoaded = () => {
     if (!audioElement.value) return
-    console.log('✅ Metadata loaded')
+    console.log('Metadata loaded')
     console.log('   Duration:', audioElement.value.duration.toFixed(2), 'seconds')
     console.log('   Ready state:', audioElement.value.readyState)
     audioStore.updateDuration(audioElement.value.duration)
@@ -214,11 +214,11 @@
 
   const handleCanPlay = () => {
     if (!audioElement.value) return
-    console.log('✅ Audio can play (readyState:', audioElement.value.readyState, ')')
+    console.log('Audio can play (readyState:', audioElement.value.readyState, ')')
   }
 
   const handleCanPlayThrough = () => {
-    console.log('✅ Audio can play through')
+    console.log('Audio can play through')
   }
 
   const handleTimeUpdate = () => {
@@ -227,7 +227,7 @@
   }
 
   const handleEnded = () => {
-    console.log('⏹️ Track ended')
+    console.log('Track ended')
     if (!audioStore.isLoop) {
       // If there are more tracks, play the next one
       if (audioStore.trackCount > 1) {
@@ -241,7 +241,7 @@
 
   const handleError = (e) => {
     if (!audioElement.value) return
-    console.error('❌ Audio error:', e)
+    console.error('Audio error:', e)
     // Nur Fehler des aktuell gesetzten Titels melden, nicht das Leeren der Quelle (src = '').
     if (currentObjectURL.value && audioElement.value.error) playError.value = true
     console.error('   Error code:', audioElement.value.error?.code)
@@ -250,60 +250,60 @@
 
   // Initialize on mount
   onMounted(() => {
-    console.log('🎵 AudioPlayer mounted')
+    console.log('AudioPlayer mounted')
 
     if (!audioElement.value) {
-      console.error('❌ Audio element ref is null!')
+      console.error('Audio element ref is null!')
       return
     }
 
-    console.log('✅ Audio element found in DOM:', audioElement.value)
+    console.log('Audio element found in DOM:', audioElement.value)
 
     // Set loop from store
     audioElement.value.loop = audioStore.isLoop
 
     // Store reference globally for debugging
     window._audioElement = audioElement.value
-    console.log('💡 Debug: Audio element available at window._audioElement')
+    console.log('Debug: Audio element available at window._audioElement')
   })
 
   // File Upload Handler
   const handleFileUpload = async (event) => {
     const files = event.target.files
     if (files.length === 0) {
-      console.log('❌ No files selected')
+      console.log('No files selected')
       return
     }
 
-    console.log(`📁 ${files.length} file(s) selected`)
+    console.log(`${files.length} file(s) selected`)
 
     // Initialize audio context on first interaction
     if (!initialized.value) {
-      console.log('🎵 First file upload - initializing AudioContext...')
+      console.log('First file upload - initializing AudioContext...')
       if (!initAudioContext()) {
-        console.error('❌ Failed to initialize AudioContext')
+        console.error('Failed to initialize AudioContext')
         alert(t('errors.init'))
         return
       }
 
       // KRITISCH: Verbinde das Audio-Element mit dem AudioContext
-      console.log('🔗 Connecting audio element to AudioContext...')
+      console.log('Connecting audio element to AudioContext...')
       const connected = connectAudioElement(audioElement.value)
       if (!connected) {
-        console.error('❌ Failed to connect audio element')
+        console.error('Failed to connect audio element')
         alert(t('errors.connect'))
         return
       }
 
       initialized.value = true
-      console.log('✅ AudioContext initialized and audio element connected')
+      console.log('AudioContext initialized and audio element connected')
     }
 
     // Add files to store. The currentTrack watcher loads the first track when
-    // the playlist goes from empty → populated; appending more files while a
+    // the playlist goes from empty -> populated; appending more files while a
     // track is already loaded does not interrupt playback.
     audioStore.addFiles(files)
-    console.log(`📋 Total tracks: ${audioStore.trackCount}`)
+    console.log(`Total tracks: ${audioStore.trackCount}`)
     // Eingabe leeren, damit dieselbe Datei direkt erneut gewählt werden kann (addFiles hat kopiert).
     event.target.value = ''
   }
@@ -312,17 +312,17 @@
   const loadCurrentTrack = async () => {
     const currentFile = audioStore.currentTrack
     if (!currentFile) {
-      console.warn('⚠️ No current track to load')
+      console.warn('No current track to load')
       return
     }
 
     if (!audioElement.value) {
-      console.error('❌ Audio element not available')
+      console.error('Audio element not available')
       return
     }
 
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
-    console.log(`📀 Loading track: ${currentFile.name}`)
+    console.log(`Loading track: ${currentFile.name}`)
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
 
     playError.value = false
@@ -331,20 +331,20 @@
       // Revoke previous object URL to prevent memory leaks
       if (currentObjectURL.value) {
         URL.revokeObjectURL(currentObjectURL.value)
-        console.log('🗑️ Previous object URL revoked')
+        console.log('Previous object URL revoked')
       }
 
       // Create new object URL
       currentObjectURL.value = URL.createObjectURL(currentFile)
-      console.log('✅ Object URL created:', currentObjectURL.value.substring(0, 50) + '...')
+      console.log('Object URL created:', currentObjectURL.value.substring(0, 50) + '...')
 
       // Set source on existing audio element
       audioElement.value.src = currentObjectURL.value
       audioElement.value.load() // Force reload
-      console.log('🔗 Audio source set and loaded')
+      console.log('Audio source set and loaded')
 
       // Wait for audio to be ready
-      console.log('⏳ Waiting for audio to be ready...')
+      console.log('Waiting for audio to be ready...')
       await new Promise((resolve, reject) => {
         const timeout = setTimeout(() => {
           cleanup()
@@ -359,7 +359,7 @@
 
         const onCanPlay = () => {
           cleanup()
-          console.log('✅ Audio ready (readyState:', audioElement.value.readyState, ')')
+          console.log('Audio ready (readyState:', audioElement.value.readyState, ')')
           resolve()
         }
 
@@ -370,7 +370,7 @@
 
         if (audioElement.value.readyState >= 2) {
           cleanup()
-          console.log('✅ Audio already ready (readyState:', audioElement.value.readyState, ')')
+          console.log('Audio already ready (readyState:', audioElement.value.readyState, ')')
           resolve()
         } else {
           audioElement.value.addEventListener('canplay', onCanPlay)
@@ -379,15 +379,15 @@
       })
 
       console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
-      console.log('✅✅✅ TRACK FULLY LOADED ✅✅✅')
+      console.log('TRACK FULLY LOADED')
       console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
 
       // Set initial volume
       setVolume(volume.value)
-      console.log('🔊 Volume set to:', volume.value + '%')
+      console.log('Volume set to:', volume.value + '%')
     } catch (error) {
       console.error('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
-      console.error('❌ ERROR LOADING TRACK:', error)
+      console.error('ERROR LOADING TRACK:', error)
       console.error('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━')
       console.error('Error details:', error.message)
       if (audioElement.value?.error) playError.value = true
@@ -396,11 +396,11 @@
 
   // Player Controls
   const togglePlayPause = async () => {
-    console.log('🎮 Play/Pause clicked')
+    console.log('Play/Pause clicked')
 
     // Initialize if needed
     if (!initialized.value) {
-      console.log('⚠️ AudioContext not initialized yet')
+      console.log('AudioContext not initialized yet')
       if (!initAudioContext()) {
         alert(t('errors.init'))
         return
@@ -414,22 +414,22 @@
       }
 
       initialized.value = true
-      console.log('✅ AudioContext initialized on play click')
+      console.log('AudioContext initialized on play click')
     }
 
     // Load track if needed
     if (!audioElement.value.src && audioStore.currentTrack) {
-      console.log('⚠️ No audio source, loading track...')
+      console.log('No audio source, loading track...')
       await loadCurrentTrack()
       await new Promise((resolve) => setTimeout(resolve, 500))
     }
 
     if (audioStore.isPlaying) {
-      console.log('⏸️ Pausing...')
+      console.log('Pausing...')
       pause()
       audioStore.setPlaying(false)
     } else {
-      console.log('▶️ Playing...')
+      console.log('Playing...')
       const success = await play()
       if (success) {
         audioStore.setPlaying(true)
@@ -440,24 +440,24 @@
   }
 
   const stopPlayback = () => {
-    console.log('⏹️ Stop clicked')
+    console.log('Stop clicked')
     stop()
     audioStore.setPlaying(false)
   }
 
   const nextTrack = async () => {
-    console.log('⏭️ Next track clicked')
+    console.log('Next track clicked')
     audioStore.nextTrack()
   }
 
   const previousTrack = async () => {
-    console.log('⏮️ Previous track clicked')
+    console.log('Previous track clicked')
     audioStore.previousTrack()
   }
 
   const deleteAllFiles = () => {
     if (confirm(t('controls.deleteAll') + '?')) {
-      console.log('🗑️ Deleting all files')
+      console.log('Deleting all files')
       stop()
 
       // Revoke current object URL
@@ -500,13 +500,13 @@
 
   const toggleMute = () => {
     if (isMuted.value) {
-      // Unmute → restore the previous level (fall back to 50% if it was 0)
+      // Unmute -> restore the previous level (fall back to 50% if it was 0)
       isMuted.value = false
       const restored = volumeBeforeMute.value > 0 ? volumeBeforeMute.value : 50
       volume.value = restored
       setVolume(restored)
     } else {
-      // Mute → remember the current level and drop to 0
+      // Mute -> remember the current level and drop to 0
       volumeBeforeMute.value = parseInt(volume.value) || 0
       isMuted.value = true
       volume.value = 0
@@ -525,7 +525,7 @@
 
       // No track left (e.g. the playing track was removed and the list is empty)
       if (!newTrack) {
-        console.log('⏹️ No current track — stopping playback')
+        console.log('No current track — stopping playback')
         stop()
         audioStore.setPlaying(false)
         playError.value = false
@@ -563,7 +563,7 @@
     (isLoop) => {
       if (audioElement.value) {
         audioElement.value.loop = isLoop
-        console.log('🔁 Loop mode changed to:', isLoop)
+        console.log('Loop mode changed to:', isLoop)
       }
     }
   )

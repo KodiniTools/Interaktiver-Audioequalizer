@@ -185,6 +185,63 @@
   color: var(--text-secondary);
 }
 
+/* Drei-Schritte-Anleitung unter den Funktionskarten */
+.eq-landing-steps {
+  padding-block: clamp(38px, 5vw, 72px);
+}
+
+.eq-landing-steps h2 {
+  margin: 0 0 24px;
+  font-size: clamp(1.8rem, 3.3vw, 2.5rem);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.eq-steps-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--layout-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: eq-step;
+}
+
+.eq-steps-list li {
+  position: relative;
+  padding: clamp(16px, 2vw, 22px);
+  padding-top: calc(clamp(16px, 2vw, 22px) + 44px);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background: var(--secondary-bg);
+  counter-increment: eq-step;
+}
+
+.eq-steps-list li::before {
+  content: counter(eq-step);
+  position: absolute;
+  top: clamp(16px, 2vw, 22px);
+  left: clamp(16px, 2vw, 22px);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--landing-gold);
+  border-radius: 999px;
+  color: var(--landing-gold);
+  font-size: 1rem;
+}
+
+.eq-steps-list h3 {
+  margin: 0 0 7px;
+  font-size: 1.16rem;
+}
+
+.eq-steps-list p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
 .kodini-equalizer .app-shell {
   margin-block: clamp(36px, 6vw, 72px);
   gap: var(--layout-gap);
@@ -197,7 +254,8 @@
 
 @media (max-width: 780px) {
   .eq-landing-grid,
-  .eq-landing-cards {
+  .eq-landing-cards,
+  .eq-steps-list {
     grid-template-columns: minmax(0, 1fr);
   }
 }
