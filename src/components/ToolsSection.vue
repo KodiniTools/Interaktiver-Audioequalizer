@@ -7,7 +7,7 @@
       </div>
 
       <div class="tools-grid">
-        <a :href="EQUALIZER_19_URL" class="tool-card">
+        <a :href="equalizer19Url(i18nStore.currentLang)" class="tool-card">
           <div class="tool-content">
             <h3>{{ t('tools.equalizer19.title') }}</h3>
             <p>{{ t('tools.equalizer19.desc') }}</p>
@@ -118,7 +118,7 @@
 
 <script setup>
   import { useI18nStore } from '../stores/i18n'
-  import { EQUALIZER_19_URL } from '../config/toolLinks'
+  import { equalizer19Url } from '../config/toolLinks'
 
   const i18nStore = useI18nStore()
   const t = i18nStore.t
