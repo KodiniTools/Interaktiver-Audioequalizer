@@ -44,7 +44,7 @@
 <script setup>
   import { ref, computed } from 'vue'
   import { useI18nStore } from '../stores/i18n'
-  import { EQUALIZER_19_URL } from '../config/toolLinks'
+  import { equalizer19Url } from '../config/toolLinks'
 
   const i18nStore = useI18nStore()
   const t = i18nStore.t
@@ -90,7 +90,7 @@
           question: 'Kann ich den bearbeiteten Klang aufnehmen?',
           answer:
             'Dieser Equalizer nimmt nicht auf und hat keinen Kompressor. Wenn du zusätzlich einen Kompressor benötigst oder den bearbeiteten Klang als WAV/WebM aufnehmen möchtest, nutze den',
-          link: { href: EQUALIZER_19_URL, label: '19-Band Equalizer.' },
+          link: { href: equalizer19Url('de'), label: '19-Band Equalizer.' },
         },
       ]
     } else {
@@ -129,7 +129,7 @@
           question: 'Can I record the processed sound?',
           answer:
             'This equalizer does not record and has no compressor. If you also need a compressor or want to record the processed sound as WAV/WebM, use the',
-          link: { href: EQUALIZER_19_URL, label: '19-Band Equalizer.' },
+          link: { href: equalizer19Url('en'), label: '19-Band Equalizer.' },
         },
       ]
     }

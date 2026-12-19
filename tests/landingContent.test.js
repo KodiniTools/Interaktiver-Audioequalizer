@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { LANDING_COPY } from '../src/config/landingCopy.js'
-import { EQUALIZER_19_URL } from '../src/config/toolLinks.js'
+import { EQUALIZER_19_URL, equalizer19Url } from '../src/config/toolLinks.js'
 
 const root = new URL('../', import.meta.url).pathname
 const read = (path) => readFileSync(join(root, path), 'utf-8')
@@ -71,8 +71,10 @@ test('Reihenfolge: Funktionen, drei Schritte, FAQ, passende Tools', () => {
 test('Werkzeugkarten ohne Icons, 19-Band-Equalizer verlinkt, Playlist-Generator korrekt', () => {
   const tools = read('src/components/ToolsSection.vue')
   assert.doesNotMatch(tools, /tool-icon/)
-  assert.match(tools, /:href="EQUALIZER_19_URL" class="tool-card"/)
+  assert.match(tools, /:href="equalizer19Url\(i18nStore\.currentLang\)" class="tool-card"/)
   assert.equal(EQUALIZER_19_URL, 'https://kodinitools.com/equaliser19/')
+  assert.equal(equalizer19Url('de'), 'https://kodinitools.com/equaliser19/')
+  assert.equal(equalizer19Url('en'), 'https://kodinitools.com/equaliser19/?lang=en')
   const i18n = read('src/stores/i18n.js')
   assert.doesNotMatch(i18n, /Genre/)
   assert.match(i18n, /M3U-, XSPF- oder JSON-Wiedergabelisten/)
@@ -84,5 +86,6 @@ test('FAQ ohne Themen-Icons, Fragen sind Knöpfe mit aria-expanded', () => {
   assert.match(faq, /<button[\s\S]*?class="faq-question"[\s\S]*?:aria-expanded=/)
   assert.doesNotMatch(faq, /maximale Privatsphäre/)
   assert.match(faq, /Deine Dateien bleiben vollständig auf deinem Gerät/)
-  assert.match(faq, /EQUALIZER_19_URL/)
+  assert.match(faq, /equalizer19Url\('de'\)/)
+  assert.match(faq, /equalizer19Url\('en'\)/)
 })
